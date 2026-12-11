@@ -4,53 +4,48 @@ import CallButton from "@/components/CallButton/CallButton";
 import FrameScroller from "./FrameScroller";
 import styles from "./OrchardScroll.module.css";
 
-// "हाथ से बाग़ तक" — scroll = samay. Haath mein paudha → camera peeche/upar → poori nursery.
-// Frames + scroll logic FrameScroller (client) mein; text yahan server pe.
+// "हाथ से बाग़ तक" — SNP GrowthScroll jaisa full-cover video scroll.
+// Screen chipki rehti hai, scroll = video ka samay, text 3 kadam mein badalta hai.
+// Text yahan (server), frames + scroll FrameScroller (client) mein.
 export default function OrchardScroll({ lang }) {
   const t = HOME.orchard;
   const last = t.beats.length - 1;
 
   return (
-    <FrameScroller
-      className={styles.track}
-      frames={t.frames}
-      alt={tr(t.alt, lang)}
-      beatCount={t.beats.length}
-    >
-      <div className={styles.shade} aria-hidden="true" />
-
-      <p className={styles.eyebrow} data-layer="eyebrow">
+    <FrameScroller frames={t.frames} alt={tr(t.alt, lang)} steps={t.beats.length} styles={styles}>
+      <p className={styles.eyebrow}>
         <span className={styles.dot} aria-hidden="true" />
         <span className={styles.label}>{tr(t.eyebrow, lang)}</span>
       </p>
 
-      <div className={styles.beats}>
+      <h2 id="orchard-title" className="sr-only">
+        {tr(t.eyebrow, lang)}
+      </h2>
+
+      <div className={styles.steps}>
         {t.beats.map((beat, i) => (
-          <div key={i} className={styles.beat} data-beat={i}>
-            <h2 className={styles.title}>
+          <div key={i} className={styles.step} data-i={i}>
+            <p className={styles.title}>
               {tr(beat.lead, lang)} <span className={styles.accent}>{tr(beat.accent, lang)}</span>
-            </h2>
-            {i === last ? (
-              <>
-                <p className={styles.text}>{tr(beat.text, lang)}</p>
-                <div className={styles.actions}>
-                  <CallButton lang={lang} label={tr(t.call, lang)} />
-                </div>
-              </>
-            ) : null}
+            </p>
+            {beat.text ? <p className={styles.line}>{tr(beat.text, lang)}</p> : null}
           </div>
         ))}
       </div>
 
-      {/* 3 step ki patti — scroll ke saath bharti hai */}
-      <div className={styles.rail} aria-hidden="true">
-        <span className={styles.railFill} data-layer="rail" />
-        {t.steps.map((step, i) => (
-          <span key={i} className={styles.step} data-step={i}>
-            <span className={styles.stepDot} />
-            <span className={styles.stepLabel}>{tr(step, lang)}</span>
+      <div className={styles.bottom}>
+        <div className={styles.bar} aria-hidden="true">
+          <span className={styles.fill} data-fill="" />
+        </div>
+        <div className={styles.cta} data-i={last}>
+          {/* Chhote phone pe number ke bina (warna button screen se bahar) */}
+          <span className={styles.ctaFull}>
+            <CallButton lang={lang} label={tr(t.call, lang)} />
           </span>
-        ))}
+          <span className={styles.ctaShort}>
+            <CallButton lang={lang} variant="compact" label={tr(t.call, lang)} />
+          </span>
+        </div>
       </div>
     </FrameScroller>
   );

@@ -1,78 +1,74 @@
 /* =========================================================
-   "हाथ से बाग़ तक" — pinned scroll + canvas frames
+   "हाथ से बाग़ तक" — full-cover video scroll
+   Lamba section; andar ka hissa screen pe chipka rehta hai, scroll = samay
    ========================================================= */
-.track {
+.section {
   position: relative;
-  height: 360svh;
+  height: 320vh;
+  background: var(--soil-900);
+  color: var(--sand-50);
 }
 
-.track[data-static] {
-  height: auto;
-}
-
-/* Stage: sticky, shuru mein gol card → poori screen (--open 0 → 1, JS se) */
-.track > [data-stage] {
-  --open: 0;
+.sticky {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
-  isolation: isolate;
-  background: #1f140e;
-  clip-path: inset(
-    calc((1 - var(--open)) * 3.5svh)
-    calc((1 - var(--open)) * 4vw)
-    round calc((1 - var(--open)) * 36px)
-  );
 }
 
-.track[data-static] > [data-stage] {
-  position: relative;
-  min-height: 100svh;
-  clip-path: none;
-}
-
-.track > [data-stage] > canvas {
+/* ---------- Video ka "parda" — poori screen, 12px ka gol frame ---------- */
+.stage {
   position: absolute;
-  inset: 0;
+  inset: 12px;
+  overflow: hidden;
+  border-radius: 32px;
+  /* canvas aane tak pehla frame */
+  background: #3b281d url("/scroll/d/001.webp") center / cover no-repeat;
+}
+
+.canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  z-index: -2;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-apple);
 }
 
-.track > [data-stage] > canvas[data-ready] {
-  opacity: 1;
-}
-
-/* Neeche aur left se andhera — text padhne layak */
 .shade {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(31, 20, 14, 0.35) 0%, rgba(31, 20, 14, 0) 26%, rgba(31, 20, 14, 0) 45%, rgba(31, 20, 14, 0.82) 100%),
-    linear-gradient(90deg, rgba(31, 20, 14, 0.4) 0%, rgba(31, 20, 14, 0) 60%);
+    linear-gradient(90deg, rgba(31, 20, 14, 0.62) 0%, rgba(31, 20, 14, 0.22) 38%, rgba(31, 20, 14, 0) 62%),
+    linear-gradient(180deg, rgba(31, 20, 14, 0.45) 0%, rgba(31, 20, 14, 0) 24%),
+    linear-gradient(0deg, rgba(31, 20, 14, 0.86) 0%, rgba(31, 20, 14, 0.3) 36%, rgba(31, 20, 14, 0) 62%);
+}
+
+/* ---------- Text ---------- */
+.copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 104px 56px calc(52px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
-/* ---------- Eyebrow (shuru mein) ---------- */
+/* Eyebrow ka margin-top: auto → text neeche, par kabhi bahar nahi */
 .eyebrow {
-  position: absolute;
-  top: calc(max(10px, env(safe-area-inset-top)) + 84px);
-  left: 20px;
+  align-self: flex-start;
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   height: 34px;
-  padding: 0 14px 0 12px;
+  padding: 0 15px 0 12px;
   border-radius: 999px;
-  background: rgba(31, 20, 14, 0.35);
-  border: 1px solid rgba(251, 246, 238, 0.2);
-  backdrop-filter: blur(12px);
+  color: rgba(251, 246, 238, 0.88);
+  background: rgba(251, 246, 238, 0.1);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--sand-50);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.18);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -95,29 +91,40 @@
   translate: 0 0.09em;
 }
 
-/* ---------- Beats (ek ke upar ek, scroll se badalte) ---------- */
-.beats {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 70px);
+.steps {
+  position: relative;
   display: grid;
 }
 
-.beat {
+/* Teeno kadam ek hi jagah — ek dikhta hai, baaki ghul jaate hain */
+.step {
   grid-area: 1 / 1;
   align-self: end;
-  max-width: 720px;
+  display: grid;
+  gap: 12px;
   opacity: 0;
-  visibility: hidden;
-  will-change: opacity, transform;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity 700ms var(--ease-apple),
+    transform 900ms var(--ease-apple),
+    filter 700ms var(--ease-apple);
+}
+
+.copy[data-step="0"] .step[data-i="0"],
+.copy[data-step="1"] .step[data-i="1"],
+.copy[data-step="2"] .step[data-i="2"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 .title {
+  max-width: 13ch;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-variation-settings: "SOFT" 100, "opsz" 144;
-  font-size: clamp(38px, 9vw, 88px);
+  font-size: clamp(2.3rem, 1.2rem + 3vw, 4.4rem);
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
   color: var(--sand-50);
@@ -138,139 +145,161 @@
   margin: -0.22em -0.08em -0.14em;
 }
 
-.text {
-  margin-top: 14px;
-  max-width: 440px;
+.line {
+  max-width: 40ch;
   font-family: var(--font-body);
-  font-size: clamp(15px, 3.8vw, 18px);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
   line-height: 1.55;
-  color: rgba(251, 246, 238, 0.85);
+  color: rgba(251, 246, 238, 0.8);
 }
 
-.actions {
-  margin-top: 20px;
+.bottom {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  margin-top: 12px;
 }
 
-/* Static mode: saare beats nahi, sirf aakhri (JS set karta hai) */
-
-/* ---------- Progress rail ---------- */
-.rail {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: max(22px, env(safe-area-inset-bottom));
-  height: 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+.bar {
+  flex: 1;
+  max-width: 360px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(251, 246, 238, 0.2);
 }
 
-.rail::before,
-.railFill {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(251, 246, 238, 0.22);
-}
-
-.railFill {
+.fill {
+  display: block;
+  height: 100%;
   background: linear-gradient(90deg, #f6dfa0, #b6e07f);
-  transform-origin: left center;
+  transform-origin: left;
   transform: scaleX(0);
 }
 
-.step {
-  position: relative;
+/* Call button — sirf aakhri kadam pe */
+.cta {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition:
+    opacity 600ms var(--ease-apple),
+    transform 600ms var(--ease-apple),
+    visibility 0s 600ms;
+}
+
+.copy[data-step="2"] .cta {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 600ms var(--ease-apple),
+    transform 600ms var(--ease-apple),
+    visibility 0s;
+}
+
+.cta {
+  flex-shrink: 0;
+}
+
+.ctaFull,
+.ctaShort {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
 }
 
-.step:first-of-type {
-  align-items: flex-start;
+.ctaShort {
+  display: none;
 }
 
-.step:last-of-type {
-  align-items: flex-end;
+@media (max-width: 400px) {
+  .ctaFull {
+    display: none;
+  }
+
+  .ctaShort {
+    display: flex;
+  }
 }
 
-.stepDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #3b281d;
-  border: 2px solid rgba(251, 246, 238, 0.45);
-  transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
-}
+/* ---------- Phone ----------
+   Grid (upar se neeche): label → text → video (bachi jagah) → patti + button
+   Kuch bhi ek-doosre ke upar nahi aata, screen kaisi bhi ho */
+@media (max-width: 760px) {
+  .section {
+    height: 260vh;
+  }
 
-.step[data-on] .stepDot {
-  background: #b6e07f;
-  border-color: #b6e07f;
-  transform: scale(1.2);
-}
+  .sticky {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "eye" "steps" "stage" "bottom";
+    gap: 14px;
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
 
-.stepLabel {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: rgba(251, 246, 238, 0.55);
-  transition: color 0.4s var(--ease-apple);
-}
-
-.step[data-on] .stepLabel {
-  color: var(--sand-50);
-}
-
-:global(html[lang="hi"]) .stepLabel {
-  letter-spacing: 0;
-  font-size: 14px;
-}
-
-/* ---------- Desktop ---------- */
-@media (min-width: 900px) {
-  .track {
-    height: 420svh;
+  .copy {
+    display: contents;
   }
 
   .eyebrow {
-    top: 112px;
-    left: 48px;
+    grid-area: eye;
+    justify-self: start;
+    margin-top: 0;
   }
 
-  .beats {
-    left: 48px;
-    right: 48px;
-    bottom: 104px;
+  .steps {
+    grid-area: steps;
   }
 
-  .rail {
-    left: 48px;
-    right: auto;
-    width: min(420px, 40vw);
-    bottom: 40px;
+  .stage {
+    position: relative;
+    inset: auto;
+    grid-area: stage;
+    min-height: 0;
+    border-radius: 24px;
+    background-image: url("/scroll/m/001.webp");
   }
-}
 
-/* Phone landscape — kam jagah */
-@media (max-height: 500px) {
+  .shade {
+    background: linear-gradient(0deg, rgba(31, 20, 14, 0.35) 0%, rgba(31, 20, 14, 0) 40%);
+  }
+
   .title {
-    font-size: clamp(28px, 9svh, 40px);
+    max-width: none;
+    font-size: clamp(1.7rem, 1.1rem + 3vw, 2.3rem);
   }
 
-  .text {
+  .line {
+    font-size: 0.95rem;
+  }
+
+  .bottom {
+    grid-area: bottom;
+    margin-top: 0;
+    justify-content: space-between;
+  }
+
+  .bar {
+    max-width: none;
+    min-width: 32px;
+  }
+}
+
+/* Phone landscape / chhoti oonchai */
+@media (max-height: 520px) and (min-width: 761px) {
+  .copy {
+    padding-top: 80px;
+    padding-bottom: 24px;
+  }
+
+  .line {
     display: none;
   }
 
-  .eyebrow {
-    display: none;
+  .title {
+    font-size: clamp(1.6rem, 6svh, 2.4rem);
   }
 }

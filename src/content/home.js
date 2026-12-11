@@ -131,10 +131,13 @@ export const HOME = {
     ],
   },
 
-  // "पौध" reveal — poori screen ka video ek bade shabd mein simat jaata hai
-  // Video = scroll ke saath chalte frames (public/scroll, scripts/build-scroll-frames.sh)
+  // "पौध" reveal — poori screen ka drone video ek bade shabd mein simat jaata hai
+  // Video: scripts/build-paudh-video.sh se (public/paudh/), loop mein chalta hai
   paudh: {
-    frames: { count: 60, desktop: "/scroll/d/", mobile: "/scroll/m/" },
+    video: {
+      desktop: { src: "/paudh/drone-d.mp4", poster: "/paudh/poster-d.webp" },
+      mobile: { src: "/paudh/drone-m.mp4", poster: "/paudh/poster-m.webp" },
+    },
     // Bada shabd jiske andar video dikhta hai (client ki tagline: "पौध नर्सरी")
     word: { hi: "पौध", en: "Grow" },
     caption: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
@@ -159,8 +162,8 @@ export const HOME = {
     },
     call: { hi: "थोक ऑर्डर के लिए कॉल करें", en: "Call for bulk orders" },
     alt: {
-      hi: "किसान के हाथ में पौधा, फिर पूरी नर्सरी का ऊपर से नज़ारा",
-      en: "A farmer holding a sapling, pulling back to an aerial view of the whole nursery",
+      hi: "ड्रोन से नर्सरी का नज़ारा — शेड-नेट के नीचे पौधों की लंबी कतारें",
+      en: "Drone flight over the nursery — long rows of saplings under shade nets",
     },
   },
 };

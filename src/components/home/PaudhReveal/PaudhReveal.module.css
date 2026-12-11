@@ -29,20 +29,31 @@
   isolation: isolate;
 }
 
-/* ---------- Video (frames) ---------- */
+/* ---------- Drone video ---------- */
 .media {
+  position: absolute;
+  inset: 0;
+  background: #3b281d;
+  will-change: opacity;
+}
+
+.poster,
+.video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #3b281d url("/scroll/d/001.webp") center / cover no-repeat;
-  will-change: opacity;
+  object-fit: cover;
 }
 
-@media (max-aspect-ratio: 1/1) {
-  .media {
-    background-image: url("/scroll/m/001.webp");
-  }
+/* Video tab dikhe jab sach mein chal rahi ho — tab tak poster */
+.video {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-apple);
+}
+
+.media[data-playing="true"] .video {
+  opacity: 1;
 }
 
 /* ---------- Parda (canvas) ---------- */

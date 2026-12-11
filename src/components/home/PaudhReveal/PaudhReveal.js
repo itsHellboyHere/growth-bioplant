@@ -10,7 +10,7 @@ export default function PaudhReveal({ lang }) {
   return (
     <PaudhStage
       lang={lang}
-      frames={t.frames}
+      video={t.video}
       word={tr(t.word, lang)}
       caption={tr(t.caption, lang)}
       sub={tr(t.sub, lang)}

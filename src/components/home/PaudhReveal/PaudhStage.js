@@ -7,8 +7,7 @@ import styles from "./PaudhReveal.module.css";
 
 /* =========================================================
    "पौध" reveal
-   1. Poori screen pe nursery ka video (scroll ke saath chalte frames:
-      haath mein paudha → camera peeche → poori nursery)
+   1. Poori screen pe nursery ka drone video (loop mein chalta, SNP jaisa)
    2. Scroll pe video ek bade shabd ("पौध" / "Grow") ke andar simat jaata hai
       (canvas pe mitti rang ka parda, shabd ki shape ka ched — usme se video)
    3. Video bujhta hai, gradient mein "अमरूद. आम. सेब-बेर." + headline + call button
@@ -25,33 +24,11 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const range = (s, [a, b]) => clamp01((s - a) / (b - a));
 
-// Pehla + aakhri, phir har 8th, 4th, 2nd… — kam net pe bhi turant chale
-function loadOrder(n) {
-  const seen = new Set([0, n - 1]);
-  const out = [0, n - 1];
-  for (const step of [8, 4, 2, 1]) {
-    for (let i = 0; i < n; i += step) {
-      if (seen.has(i)) continue;
-      seen.add(i);
-      out.push(i);
-    }
-  }
-  return out;
-}
-
-function nearest(images, i) {
-  if (images[i]) return images[i];
-  for (let d = 1; d < images.length; d++) {
-    if (images[i - d]) return images[i - d];
-    if (images[i + d]) return images[i + d];
-  }
-  return null;
-}
-
-export default function PaudhStage({ lang, frames, word, caption, sub, plants, headline, more, alt, cta }) {
+export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, plants, headline, more, alt, cta }) {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
   const mediaRef = useRef(null);
+  const videoRef = useRef(null);
   const coverRef = useRef(null);
   const textRef = useRef(null);
   const captionRef = useRef(null);
@@ -65,11 +42,12 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
     const track = trackRef.current;
     const stage = stageRef.current;
     const media = mediaRef.current;
+    const video = videoRef.current;
     const cover = coverRef.current;
-    const mctx = media.getContext("2d");
     const cctx = cover.getContext("2d");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection?.saveData === true;
+    const useVideo = !reduceMotion && !saveData;
 
     let disposed = false;
     let geo = null;
@@ -78,84 +56,50 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
     let target = reduceMotion ? 1 : 0; // scroll jahan hai
     let progress = target; // jo dikh raha hai (peeche-peeche chalta hai)
     let raf = 0;
-    let lastFrame = -1;
 
-    // ---------- Frames: portrait = 4:5, warna 16:9 · paas aane pe load ----------
-    const COUNT = frames.count;
+    // ---------- Video: sirf paas aane pe load, sirf dikhne pe chale ----------
     let portrait = window.matchMedia(PORTRAIT).matches;
-    let images = new Array(COUNT).fill(null);
-    let loadId = 0;
     let near = false;
+    let inView = false;
 
-    const load = () => {
-      if (!near) return;
-      const id = ++loadId;
-      images = new Array(COUNT).fill(null);
-      lastFrame = -1;
-      const base = portrait ? frames.mobile : frames.desktop;
-      const list = reduceMotion
-        ? [COUNT - 1]
-        : loadOrder(COUNT).filter((i) => !saveData || i % 2 === 0 || i === COUNT - 1);
-      let cursor = 0;
-      const next = () => {
-        if (disposed || id !== loadId || cursor >= list.length) return;
-        const idx = list[cursor++];
-        const img = new Image();
-        img.decoding = "async";
-        img.src = `${base}${String(idx + 1).padStart(3, "0")}.webp`;
-        img
-          .decode()
-          .then(() => {
-            if (disposed || id !== loadId) return;
-            images[idx] = img;
-            if (idx === 0 || idx === COUNT - 1) media.dataset.ready = "true";
-            lastFrame = -1;
-            drawMedia();
-          })
-          .catch(() => {})
-          .finally(next);
-      };
-      for (let k = 0; k < 4; k++) next();
+    const syncPlay = () => {
+      if (!useVideo || !video.dataset.src) return;
+      const should = inView && progress < T.wordOut[1];
+      if (should && video.paused) video.play().catch(() => {});
+      else if (!should && !video.paused) video.pause();
     };
 
-    const io = new IntersectionObserver(
+    const setSource = () => {
+      if (!useVideo || !near) return;
+      const src = (portrait ? VIDEO.mobile : VIDEO.desktop).src;
+      if (video.dataset.src === src) return;
+      video.dataset.src = src;
+      media.dataset.playing = "false";
+      video.src = src;
+      video.load();
+      syncPlay();
+    };
+
+    const onPlaying = () => {
+      media.dataset.playing = "true";
+    };
+    video.addEventListener("playing", onPlaying);
+
+    const ioNear = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting && !near) {
           near = true;
-          load();
+          setSource();
         }
       },
-      { rootMargin: "120% 0px" }
+      { rootMargin: "100% 0px" }
     );
-    io.observe(track);
-
-    // "cover" — kinare kat jaayein, khaali jagah na rahe
-    const paint = (img, alpha) => {
-      const cw = media.width;
-      const ch = media.height;
-      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const w = img.naturalWidth * s;
-      const h = img.naturalHeight * s;
-      mctx.globalAlpha = alpha;
-      mctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-    };
-
-    // Video ka frame (do frames ke beech crossfade)
-    function drawMedia() {
-      if (disposed || !media.width) return;
-      const f = (reduceMotion ? 1 : clamp01(progress / T.framesEnd)) * (COUNT - 1);
-      const key = Math.round(f * 20); // bina badlaav dobara mat banao
-      if (key === lastFrame) return;
-      const i = Math.floor(f);
-      const a = f - i;
-      const first = nearest(images, i);
-      if (!first) return;
-      lastFrame = key;
-      paint(first, 1);
-      const next = images[Math.min(COUNT - 1, i + 1)];
-      if (a > 0.01 && next && next !== first) paint(next, a);
-      mctx.globalAlpha = 1;
-    }
+    const ioView = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      syncPlay();
+    });
+    ioNear.observe(track);
+    ioView.observe(track);
 
     // ---------- Text layers ----------
     const setLayer = (el, opacity, y = 0, blur = 0) => {
@@ -187,9 +131,6 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cover.width = Math.round(W * dpr);
       cover.height = Math.round(H * dpr);
-      media.width = Math.round(W * Math.min(dpr, 1.5));
-      media.height = Math.round(H * Math.min(dpr, 1.5));
-      lastFrame = -1;
       curtain = getComputedStyle(stage).backgroundColor || curtain;
 
       const landscape = W > H;
@@ -209,7 +150,6 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
     function apply() {
       if (disposed) return;
       const s = progress;
-      drawMedia();
       if (!geo) return;
       const { W, H, k, fit, s0, focus, shape } = geo;
 
@@ -235,6 +175,7 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
 
       // 2. Video bujhta hai → shabd parde mein ghul jaata hai
       media.style.opacity = (1 - out).toFixed(3);
+      syncPlay();
 
       // 3. Caption (shuru) + shabd ke neeche line
       const cap = 1 - easeOut(range(s, T.captionOut));
@@ -288,7 +229,7 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
         const p = window.matchMedia(PORTRAIT).matches;
         if (p !== portrait) {
           portrait = p;
-          load();
+          setSource();
         }
         layout();
         onScroll();
@@ -316,19 +257,28 @@ export default function PaudhStage({ lang, frames, word, caption, sub, plants, h
 
     return () => {
       disposed = true;
-      io.disconnect();
+      ioNear.disconnect();
+      ioView.disconnect();
+      video.removeEventListener("playing", onPlaying);
+      video.pause();
       cancelAnimationFrame(resizeRaf);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [frames, word, lang]);
+  }, [VIDEO, word, lang]);
 
   return (
     <section ref={trackRef} className={styles.track} aria-labelledby="paudh-title">
       <div ref={stageRef} className={styles.stage}>
-        {/* Video (frames) — pehla frame CSS background mein, canvas aane tak */}
-        <canvas ref={mediaRef} className={styles.media} role="img" aria-label={alt} />
+        {/* Drone video + poster (poster = jab tak video na chale / Data Saver) */}
+        <div ref={mediaRef} className={styles.media} data-playing="false" role="img" aria-label={alt}>
+          <picture>
+            <source media={PORTRAIT} srcSet={VIDEO.mobile.poster} />
+            <img className={styles.poster} src={VIDEO.desktop.poster} alt="" loading="lazy" decoding="async" />
+          </picture>
+          <video ref={videoRef} className={styles.video} muted playsInline loop preload="none" aria-hidden="true" />
+        </div>
 
         {/* Parda: mitti rang, shabd ki shape ka ched */}
         <canvas ref={coverRef} className={styles.cover} aria-hidden="true" />

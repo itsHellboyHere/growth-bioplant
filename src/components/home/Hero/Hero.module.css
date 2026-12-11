@@ -7,10 +7,11 @@
   --p: 0;
   --e: clamp(0, calc((var(--p) - 0.06) / 0.62), 1);
 
-  /* Arch ka shuruaati size — mobile */
-  --w0: min(62vw, 300px);
+  /* Arch ka shuruaati size — --h0 HeroScroll.js text ke hisaab se set karta hai (ye sirf fallback) */
   --h0: 40svh;
-  --card-w: min(36vw, 170px);
+  --shift: 0px;
+  --w0: min(64vw, calc(var(--h0) * 0.8), 330px);
+  --card-w: min(34vw, calc(var(--h0) * 0.48), 180px);
   --card-h: calc(var(--card-w) * 1.25);
 
   position: relative;
@@ -31,7 +32,7 @@
   z-index: 3;
   max-width: 760px;
   margin: 0 auto;
-  padding: calc(max(10px, env(safe-area-inset-top)) + 92px) 20px 0;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 92px + var(--shift)) 20px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,41 +47,6 @@
 
 .track[data-expanded] .content {
   pointer-events: none;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(251, 246, 238, 0.7);
-  border: 1px solid rgba(196, 85, 47, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--terracotta-600);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  animation: rise 1s var(--ease-apple) 0.2s both;
-}
-
-.eyebrowLabel {
-  text-box: trim-both cap alphabetic;
-}
-
-.eyebrowLabel:lang(hi) {
-  translate: 0 0.09em;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sprout-500);
-  box-shadow: 0 0 0 4px rgba(71, 150, 10, 0.15);
-  animation: pulse 1.8s ease-in-out infinite;
 }
 
 .title {
@@ -229,7 +195,7 @@
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-variation-settings: "SOFT" 100, "opsz" 144;
-  font-size: clamp(36px, 9vw, 80px);
+  font-size: clamp(30px, min(9vw, 10svh), 80px); /* landscape mein bhi screen na ghere */
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
   text-wrap: balance;
@@ -270,13 +236,13 @@
 /* ---------- Desktop ---------- */
 @media (min-width: 900px) {
   .track {
-    --w0: min(30vw, 380px);
     --h0: 46svh;
-    --card-w: min(17vw, 240px);
+    --w0: min(30vw, calc(var(--h0) * 0.9), 400px);
+    --card-w: min(17vw, calc(var(--h0) * 0.6), 250px);
   }
 
   .content {
-    padding-top: 128px;
+    padding-top: calc(128px + var(--shift));
   }
 
   .caption {
@@ -285,10 +251,30 @@
   }
 }
 
-/* Chhoti height wali laptop screen — arch thoda chhota */
-@media (min-width: 900px) and (max-height: 760px) {
-  .track {
-    --h0: 40svh;
+/* Chhoti height (iPhone SE) — text thoda tight */
+@media (max-height: 620px) {
+  .content {
+    padding-top: calc(max(10px, env(safe-area-inset-top)) + 80px + var(--shift));
+    gap: 10px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+}
+
+/* Phone landscape — paragraph ki jagah nahi, sirf heading + buttons */
+@media (max-height: 500px) {
+  .content {
+    padding-top: calc(76px + var(--shift));
+  }
+
+  .title {
+    font-size: clamp(28px, 9svh, 40px);
+  }
+
+  .text {
+    display: none;
   }
 }
 
@@ -352,17 +338,5 @@
   to {
     translate: 0 0;
     rotate: 0deg;
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
   }
 }

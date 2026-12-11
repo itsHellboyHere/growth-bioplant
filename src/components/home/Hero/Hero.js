@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { localize, tr } from "@/i18n/config";
-import { site } from "@/lib/site";
 import { HOME } from "@/content/home";
 import CallButton from "@/components/CallButton/CallButton";
 import ImageSlot from "@/components/ImageSlot/ImageSlot";
@@ -10,11 +9,8 @@ import styles from "./Hero.module.css";
 // Greenhouse-arch hero:
 // shuru mein — headline + zameen se uthta arch (nursery photo) + do tilted cards
 // scroll pe — text upar fade, cards bahar phailte, arch poori screen ban jaata hai + caption
-export default async function Hero({ lang }) {
-  "use cache";
-
+export default function Hero({ lang }) {
   const t = HOME.hero;
-  const years = new Date().getFullYear() - site.foundedYear;
 
   return (
     <HeroScroll className={styles.track}>
@@ -58,12 +54,7 @@ export default async function Hero({ lang }) {
         </div>
 
         {/* ---------- Text ---------- */}
-        <div className={styles.content}>
-          <p className={styles.eyebrow}>
-            <span className={styles.dot} aria-hidden="true" />
-            <span className={styles.eyebrowLabel}>{tr(t.eyebrow, lang).replace("{years}", years)}</span>
-          </p>
-
+        <div className={styles.content} data-hero-content>
           <h1 className={styles.title}>
             <span className={styles.titleLine}>{tr(t.titleLead, lang)}</span>{" "}
             <span className={`${styles.titleLine} ${styles.accent}`}>{tr(t.titleAccent, lang)}</span>

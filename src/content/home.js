@@ -1,4 +1,4 @@
-// Home page ka saara text + images — { hi, en }. {years} apne aap bhar jaata hai.
+// Home page ka saara text + images — { hi, en }. 
 // Images: public/images/home/ — ChatGPT se generate (Creator Monk account). src null karo to placeholder dikhega.
 export const HOME = {
   meta: {
@@ -9,10 +9,6 @@ export const HOME = {
   },
 
   hero: {
-    eyebrow: {
-      hi: "{years}+ वर्षों का भरोसा · थोक में पौधे उपलब्ध",
-      en: "{years}+ years of trust · Bulk orders welcome",
-    },
     titleLead: { hi: "सेहतमंद पौधे,", en: "Healthy plants," },
     titleAccent: { hi: "धैर्य से उगाए।", en: "grown with patience." },
     text: {
@@ -49,44 +45,5 @@ export const HOME = {
         placeholder: "GPT · sapling in hands · 4:5",
       },
     },
-  },
-
-  highlights: {
-    eyebrow: { hi: "क्यों Growth Bioplant", en: "Why Growth Bioplant" },
-    title: { hi: "किसान हम पर भरोसा क्यों करते हैं", en: "Why growers trust us" },
-    items: [
-      {
-        icon: "sprout",
-        title: { hi: "स्वस्थ पौधे", en: "Healthy saplings" },
-        text: {
-          hi: "हमारी अपनी नर्सरी में तैयार, रोग-मुक्त और मज़बूत पौधे।",
-          en: "Disease-free, hardened plants raised in our own nursery.",
-        },
-      },
-      {
-        icon: "yield",
-        title: { hi: "अधिक उत्पादन", en: "Higher yield" },
-        text: {
-          hi: "ताइवान पिंक अमरूद जैसी किस्में जो जल्दी और भरपूर फल देती हैं।",
-          en: "Proven varieties like Taiwan Pink guava that fruit early and heavy.",
-        },
-      },
-      {
-        icon: "farm",
-        title: { hi: "व्यावसायिक खेती के लिए", en: "Made for commercial farming" },
-        text: {
-          hi: "एक जैसे पौधे, थोक में — बड़े बाग़ लगाने के लिए तैयार।",
-          en: "Uniform plants in bulk, ready for large plantations.",
-        },
-      },
-      {
-        icon: "forest",
-        title: { hi: "कृषि वानिकी के लिए उपयुक्त", en: "Agroforestry ready" },
-        text: {
-          hi: "फल और वानिकी के पौधे, उत्तर प्रदेश की कृषि वानिकी योजना के अनुरूप।",
-          en: "Fruit and forestry species suited to UP's agroforestry push.",
-        },
-      },
-    ],
   },
 };

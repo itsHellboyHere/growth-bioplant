@@ -2,8 +2,6 @@ import Image from "next/image";
 import { tr } from "@/i18n/config";
 import { site } from "@/lib/site";
 import { COMING_SOON as T } from "@/content/comingSoon";
-import Backdrop from "@/components/Backdrop/Backdrop";
-import LangSwitch from "@/components/LangSwitch/LangSwitch";
 import styles from "./ComingSoon.module.css";
 
 export default async function ComingSoon({ lang }) {
@@ -14,15 +12,6 @@ export default async function ComingSoon({ lang }) {
 
   return (
     <main className={styles.page}>
-      <Backdrop />
-
-      <header className={styles.topbar}>
-        <span className={styles.est}>
-          {tr(T.est, lang)} {site.foundedYear}
-        </span>
-        <LangSwitch lang={lang} />
-      </header>
-
       <section className={styles.card}>
         {/* Greenhouse jaisa arch — logo ke peeche */}
         <div className={styles.arch}>

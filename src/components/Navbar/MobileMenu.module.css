@@ -1,0 +1,179 @@
+/* Button ka center: right 12+7+22px, top ~10+29px */
+.sheet {
+  --origin: calc(100% - 41px) calc(max(10px, env(safe-area-inset-top)) + 29px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 88px) 24px max(24px, env(safe-area-inset-bottom));
+  background: var(--sand-50);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: circle(0px at var(--origin));
+  visibility: hidden;
+  transition:
+    clip-path 0.6s var(--ease-apple),
+    visibility 0s linear 0.6s;
+}
+
+.sheet[data-open] {
+  clip-path: circle(150% at var(--origin));
+  visibility: visible;
+  transition:
+    clip-path 0.75s var(--ease-apple),
+    visibility 0s;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(232, 150, 110, 0.35) 0%, rgba(232, 150, 110, 0) 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(170, 196, 140, 0.4) 0%, rgba(170, 196, 140, 0) 70%);
+  pointer-events: none;
+}
+
+.nav {
+  flex: 1;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Har link neeche se upar — ek ke baad ek (--i se delay) */
+.item,
+.footer {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.3s var(--ease-apple),
+    transform 0.3s var(--ease-apple);
+}
+
+.sheet[data-open] .item,
+.sheet[data-open] .footer {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s var(--ease-apple) calc(0.18s + var(--i) * 0.06s),
+    transform 0.7s var(--ease-apple) calc(0.18s + var(--i) * 0.06s);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--soil-900);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  width: 22px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--soil-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(32px, 9.5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: var(--display-tracking);
+  transition: transform 0.4s var(--ease-apple), color 0.3s var(--ease-apple);
+}
+
+.arrow {
+  width: 22px;
+  height: 22px;
+  color: var(--soil-500);
+  transition: transform 0.4s var(--ease-apple), color 0.3s var(--ease-apple);
+}
+
+.link:active .label {
+  transform: translateX(6px);
+}
+
+/* Active page: terracotta label + italic (English) + arrow ki jagah dot */
+.active .label {
+  color: var(--terracotta-500);
+  font-style: var(--accent-style);
+}
+
+.active .num {
+  color: var(--terracotta-500);
+}
+
+.active .arrow {
+  color: var(--terracotta-500);
+  transform: rotate(45deg);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------- Bottom: CTA + meta ---------- */
+.footer {
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--terracotta-500);
+  color: var(--sand-50);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(196, 85, 47, 0.3);
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.cta svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cta:active {
+  transform: scale(0.98);
+}
+
+.meta {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--soil-500);
+}
+
+@media (min-width: 900px) {
+  .sheet {
+    display: none;
+  }
+}
+
+:global(html[lang="hi"]) .meta {
+  letter-spacing: 0;
+}

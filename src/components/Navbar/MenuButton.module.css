@@ -1,0 +1,65 @@
+.button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soil-900);
+  color: var(--sand-50);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(42, 26, 18, 0.22);
+  transition:
+    transform 0.3s var(--ease-apple),
+    background 0.3s var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+  transform: scale(0.92);
+}
+
+.line {
+  position: absolute;
+  width: 18px;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.5s var(--ease-apple),
+    width 0.5s var(--ease-apple);
+}
+
+.line:nth-child(1) {
+  transform: translateY(-3.5px);
+}
+
+.line:nth-child(2) {
+  width: 12px;
+  transform: translate(3px, 3.5px);
+}
+
+.button[data-open] {
+  background: var(--terracotta-500);
+}
+
+.button[data-open] .line:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.button[data-open] .line:nth-child(2) {
+  width: 18px;
+  transform: rotate(-45deg);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .button {
+    display: none;
+  }
+}

@@ -5,6 +5,8 @@ import { LOCALES, hasLocale, tr } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
 import { COMING_SOON } from "@/content/comingSoon";
 import { site } from "@/lib/site";
+import Backdrop from "@/components/Backdrop/Backdrop";
+import Navbar from "@/components/Navbar/Navbar";
 
 /* ---------- Fonts ----------
    English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
@@ -66,7 +68,11 @@ export default async function RootLayout({ children, params }) {
 
   return (
     <html lang={lang} className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        <Backdrop />
+        <Navbar lang={lang} />
+        {children}
+      </body>
     </html>
   );
 }

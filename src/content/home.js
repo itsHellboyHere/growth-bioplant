@@ -46,4 +46,88 @@ export const HOME = {
       },
     },
   },
+
+  // 4 featured plants — TODO: client se asli list/varieties confirm karni hai (abhi placeholder)
+  // Images: public/images/plants/ — ChatGPT se, transparent background
+  featured: {
+    eyebrow: { hi: "हमारे खास पौधे", en: "Featured plants" },
+    titleLead: { hi: "आपके खेत के लिए", en: "Plants picked" },
+    titleAccent: { hi: "चुने हुए पौधे।", en: "for your farm." },
+    viewAll: { label: { hi: "सभी पौधे देखें", en: "View all plants" }, href: "/plants" },
+    order: { hi: "ऑर्डर करें", en: "Call to order" },
+    details: { hi: "विवरण", en: "Details" },
+
+    // rows: har row mein 2 card — ek default thoda bada (bento), hover pe jo chhuo wo bada
+    items: [
+      {
+        slug: "guava",
+        theme: "blush",
+        size: "wide",
+        image: "/images/plants/guava.webp",
+        eyebrow: { hi: "सबसे ज़्यादा माँग", en: "Bestseller" },
+        name: { hi: "ताइवान पिंक अमरूद", en: "Taiwan Pink Guava" },
+        text: {
+          hi: "जल्दी फल देने वाली किस्म — अंदर से गुलाबी, स्वाद में मीठा।",
+          en: "An early-bearing variety — pink inside, sweet to taste.",
+        },
+        tags: [
+          { hi: "अधिक उत्पादन", en: "High yield" },
+          { hi: "थोक में उपलब्ध", en: "Bulk ready" },
+        ],
+        href: "/plants",
+      },
+      {
+        slug: "mango",
+        theme: "butter",
+        size: "narrow",
+        image: "/images/plants/mango.webp",
+        eyebrow: { hi: "कलमी पौधा", en: "Grafted" },
+        name: { hi: "आम्रपाली आम", en: "Amrapali Mango" },
+        text: {
+          hi: "बौनी किस्म, हर साल फल — घने बाग़ के लिए बढ़िया।",
+          en: "A dwarf variety that fruits every year — ideal for dense orchards.",
+        },
+        tags: [
+          { hi: "घनी बागवानी", en: "Dense planting" },
+          { hi: "हर साल फल", en: "Regular bearer" },
+        ],
+        href: "/plants",
+      },
+      {
+        slug: "apple-ber",
+        theme: "sage",
+        size: "narrow",
+        image: "/images/plants/apple-ber.webp",
+        eyebrow: { hi: "जल्दी फल", en: "Quick to fruit" },
+        name: { hi: "थाई एप्पल बेर", en: "Thai Apple Ber" },
+        text: {
+          hi: "बड़ा, कुरकुरा फल — कम पानी में भी अच्छी पैदावार।",
+          en: "Big, crunchy fruit — a good harvest even on little water.",
+        },
+        tags: [
+          { hi: "कम पानी", en: "Low water" },
+          { hi: "अच्छा मुनाफ़ा", en: "Good returns" },
+        ],
+        href: "/plants",
+      },
+      {
+        slug: "agroforestry",
+        theme: "soil",
+        size: "wide",
+        image: "/images/plants/agroforestry.webp",
+        eyebrow: { hi: "कृषि वानिकी", en: "Agroforestry" },
+        name: { hi: "इमारती लकड़ी के पौधे", en: "Timber Saplings" },
+        text: {
+          hi: "सागौन, महोगनी और मीलिया डुबिया — फसल के साथ उगने वाली कमाई।",
+          en: "Teak, mahogany and Melia dubia — timber that grows alongside your crops.",
+        },
+        tags: [
+          { hi: "सागौन", en: "Teak" },
+          { hi: "महोगनी", en: "Mahogany" },
+          { hi: "मीलिया डुबिया", en: "Melia dubia" },
+        ],
+        href: "/plants",
+      },
+    ],
+  },
 };

@@ -121,3 +121,16 @@
     transform: rotate(4deg);
   }
 }
+
+/* ---------- Compact: cards ke andar ---------- */
+.compact {
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 5px;
+  font-size: 14px;
+}
+
+.compact .iconWrap {
+  width: 30px;
+  height: 30px;
+}

@@ -1,0 +1,122 @@
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 150px) 16px clamp(80px, 12vw, 140px);
+}
+
+/* ---------- Heading ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 8px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta-600);
+}
+
+:global(html[lang="hi"]) .eyebrow {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.title {
+  margin-top: 12px;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+  text-wrap: balance;
+}
+
+/* Gradient text — matra/italic na kate, isliye padding + negative margin */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: var(--grad-soil-sprout);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(251, 246, 238, 0.7);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--soil-900);
+  transition: background 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+}
+
+.viewAll:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.viewAll svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.35s var(--ease-apple);
+}
+
+.viewAll:hover svg {
+  transform: translateX(3px);
+}
+
+.viewAllLabel {
+  text-box: trim-both cap alphabetic;
+}
+
+.viewAllLabel:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* ---------- Grid ---------- */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tablet se upar: har row mein 2 card saath (hover-expand sirf desktop pe — PlantCard.module.css) */
+@media (min-width: 640px) {
+  .row {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 900px) {
+  .rows,
+  .row {
+    gap: 16px;
+  }
+}

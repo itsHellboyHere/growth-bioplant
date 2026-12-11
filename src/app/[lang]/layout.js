@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Fraunces, Geist, Anek_Devanagari } from "next/font/google";
+import { Fraunces, Geist, Anek_Devanagari, Rozha_One, Yatra_One } from "next/font/google";
 import "../globals.css";
 import { LOCALES, hasLocale, tr } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
@@ -10,7 +10,7 @@ import Navbar from "@/components/Navbar/Navbar";
 
 /* ---------- Fonts ----------
    English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
-   Hindi:   Anek Devanagari (headings + text)
+   Hindi:   Rozha One (headings) + Yatra One (accent line) + Anek Devanagari (text, buttons)
    <html lang> se globals.css sahi font chunta hai */
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -32,7 +32,21 @@ const anek = Anek_Devanagari({
   display: "swap",
 });
 
-const fontVariables = [fraunces, geist, anek].map((f) => f.variable).join(" ");
+const rozha = Rozha_One({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  variable: "--font-rozha",
+  display: "swap",
+});
+
+const yatra = Yatra_One({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  variable: "--font-yatra",
+  display: "swap",
+});
+
+const fontVariables = [fraunces, geist, anek, rozha, yatra].map((f) => f.variable).join(" ");
 
 /* Dono languages build time pe hi ban jaati hain (fast + SEO) */
 export function generateStaticParams() {

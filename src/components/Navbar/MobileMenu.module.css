@@ -109,6 +109,7 @@
 /* Active page: terracotta label + italic (English) + arrow ki jagah dot */
 .active .label {
   color: var(--terracotta-500);
+  font-family: var(--font-accent);
   font-style: var(--accent-style);
 }
 

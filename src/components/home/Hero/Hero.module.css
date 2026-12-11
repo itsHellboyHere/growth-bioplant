@@ -69,13 +69,17 @@
   animation-delay: 0.42s;
 }
 
+/* Gradient text sirf apne box ke andar paint hota hai — Devanagari matra/italic ki poonch
+   box se bahar jaati hai, isliye charon taraf padding + utna hi negative margin (layout same) */
 .accent {
+  font-family: var(--font-accent);
   font-style: var(--accent-style);
   background: var(--grad-soil-sprout);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-right: 0.06em;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
 }
 
 .text {

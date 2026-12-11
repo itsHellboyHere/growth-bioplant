@@ -97,7 +97,10 @@
 }
 
 .eyebrowText {
-  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
   border-radius: 999px;
   background: var(--chip);
   border: 1px solid var(--chip-line);
@@ -131,7 +134,10 @@
 }
 
 .tag {
-  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
   border-radius: 999px;
   background: var(--chip);
   border: 1px solid var(--chip-line);
@@ -306,4 +312,13 @@
   to {
     translate: 0 0;
   }
+}
+
+/* Pills ke andar text optically center — font ki faltu jagah trim, Devanagari halka neeche */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
 }

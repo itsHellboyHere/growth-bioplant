@@ -20,7 +20,9 @@ export default function PlantCard({ lang, item, index }) {
       <div className={styles.content}>
         <p className={styles.eyebrow}>
           <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
-          <span className={styles.eyebrowText}>{tr(item.eyebrow, lang)}</span>
+          <span className={styles.eyebrowText}>
+            <span className={styles.label}>{tr(item.eyebrow, lang)}</span>
+          </span>
         </p>
         <h3 id={`plant-${item.slug}`} className={styles.name}>
           {tr(item.name, lang)}
@@ -30,7 +32,7 @@ export default function PlantCard({ lang, item, index }) {
         <ul className={styles.tags}>
           {item.tags.map((tag) => (
             <li key={tag.en} className={styles.tag}>
-              {tr(tag, lang)}
+              <span className={styles.label}>{tr(tag, lang)}</span>
             </li>
           ))}
         </ul>

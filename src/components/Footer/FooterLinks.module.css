@@ -1,0 +1,158 @@
+.links {
+  padding: 40px 20px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 20px;
+  color: var(--soil-900);
+}
+
+/* Mobile: brand aur contact poori chaudai; pages + plants side by side */
+.brandCol,
+.contactCol {
+  grid-column: 1 / -1;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.mark {
+  width: 36px;
+  height: auto;
+}
+
+.word {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #003a12;
+}
+
+.wordAccent {
+  margin-top: 3px;
+  color: var(--sprout-500);
+}
+
+.about {
+  max-width: 340px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--soil-700);
+}
+
+.socialIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sand-50);
+  border: 1px solid var(--line);
+  color: var(--soil-900);
+  transition: background 0.3s var(--ease-apple), color 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+}
+
+.socialLink:hover {
+  background: var(--soil-900);
+  color: var(--sand-50);
+  transform: translateY(-2px);
+}
+
+/* ---------- Columns ---------- */
+.colTitle {
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta-600);
+}
+
+:global(html[lang="hi"]) .colTitle {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--soil-900);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-apple), color 0.3s var(--ease-apple);
+}
+
+.link:hover {
+  color: var(--terracotta-600);
+  background-size: 100% 1px;
+}
+
+.bigLink {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(24px, 6vw, 30px);
+  line-height: 1.2;
+  color: var(--soil-900);
+  transition: color 0.3s var(--ease-apple);
+}
+
+.bigLink:hover {
+  color: var(--terracotta-600);
+}
+
+.muted {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soil-700);
+}
+
+.link:focus-visible,
+.bigLink:focus-visible,
+.socialLink:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .links {
+    padding: 56px 48px 40px;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 40px;
+  }
+
+  .brandCol,
+  .contactCol {
+    grid-column: auto;
+  }
+}

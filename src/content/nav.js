@@ -7,7 +7,8 @@ export const NAV_ITEMS = [
   { href: "/contact", label: { hi: "संपर्क", en: "Contact" } },
 ];
 
-export const NAV_CTA = { href: "/contact", label: { hi: "पूछताछ करें", en: "Enquire" } };
+// Navbar ka call button — number site.js se aata hai
+export const NAV_CALL = { hi: "कॉल करें", en: "Call us" };
 
 export const NAV_TEXT = {
   open: { hi: "मेन्यू खोलें", en: "Open menu" },
@@ -15,6 +16,7 @@ export const NAV_TEXT = {
   main: { hi: "मुख्य मेन्यू", en: "Main navigation" },
   home: { hi: "होम पेज", en: "Home page" },
   est: { hi: "स्थापित", en: "Est." },
+  callAria: { hi: "Growth Bioplant को कॉल करें", en: "Call Growth Bioplant" },
 };
 
 // "/plants/rose" pe "Plants" active rahe; "/" sirf home pe

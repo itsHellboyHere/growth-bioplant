@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { localize, tr } from "@/i18n/config";
-import { NAV_CTA, NAV_TEXT } from "@/content/nav";
+import { NAV_CALL, NAV_TEXT } from "@/content/nav";
+import CallButton from "@/components/CallButton/CallButton";
 import { site } from "@/lib/site";
 import styles from "./MobileMenu.module.css";
 
@@ -43,12 +44,7 @@ export default function MobileMenu({ lang, open, items, activeHref, onNavigate }
       </nav>
 
       <div className={styles.footer} style={{ "--i": items.length }}>
-        <Link href={localize(lang, NAV_CTA.href)} className={styles.cta} onClick={onNavigate}>
-          <span className={styles.ctaLabel}>{tr(NAV_CTA.label, lang)}</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </Link>
+        <CallButton lang={lang} variant="block" label={tr(NAV_CALL, lang)} onClick={onNavigate} />
         <p className={styles.meta}>
           {site.name} · {tr(NAV_TEXT.est, lang)} {site.foundedYear}
         </p>

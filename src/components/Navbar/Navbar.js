@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { localize, stripLocale, tr } from "@/i18n/config";
-import { NAV_CTA, NAV_ITEMS, NAV_TEXT, isActive } from "@/content/nav";
+import { stripLocale, tr } from "@/i18n/config";
+import { NAV_ITEMS, NAV_TEXT, isActive } from "@/content/nav";
 import Brand from "@/components/Brand/Brand";
 import LangSwitch from "@/components/LangSwitch/LangSwitch";
+import CallButton from "@/components/CallButton/CallButton";
 import NavLinks from "./NavLinks";
 import MenuButton from "./MenuButton";
 import MobileMenu from "./MobileMenu";
@@ -92,12 +92,9 @@ export default function Navbar({ lang }) {
 
           <div className={styles.actions}>
             <LangSwitch lang={lang} />
-            <Link href={localize(lang, NAV_CTA.href)} className={styles.cta}>
-              <span className={styles.label}>{tr(NAV_CTA.label, lang)}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className={styles.ctaIcon}>
-                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+            <div className={styles.call}>
+              <CallButton lang={lang} />
+            </div>
             <MenuButton
               open={open}
               onToggle={() => setOpen((v) => !v)}

@@ -1,0 +1,123 @@
+.call {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--terracotta-500);
+  color: var(--sand-50);
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(196, 85, 47, 0.3);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.3s var(--ease-apple),
+    transform 0.3s var(--ease-apple),
+    box-shadow 0.3s var(--ease-apple);
+}
+
+.call:hover {
+  background: var(--terracotta-600);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(196, 85, 47, 0.35);
+}
+
+.call:active {
+  transform: scale(0.98);
+}
+
+.call:focus-visible {
+  outline: 2px solid var(--terracotta-700);
+  outline-offset: 3px;
+}
+
+/* Icon ek halke gol ghere mein — hover pe "ring" hilta hai */
+.iconWrap {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(251, 246, 238, 0.18);
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+}
+
+.call:hover .icon {
+  animation: ring 0.7s var(--ease-apple);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-box: trim-both cap alphabetic;
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  font-family: var(--font-anek), sans-serif;
+  translate: 0 0.09em;
+}
+
+/* ---------- Navbar pill ---------- */
+.pill {
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 6px;
+  font-size: 15px;
+}
+
+.pill .iconWrap {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Mobile menu: full-width ---------- */
+.block {
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-size: 17px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(196, 85, 47, 0.3);
+}
+
+.block .iconWrap {
+  width: 34px;
+  height: 34px;
+}
+
+.block .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.block .label {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}

@@ -1,16 +1,31 @@
 :root {
   --forest: #00340e;
   --forest-80: rgba(0, 52, 14, 0.8);
+  --forest-70: rgba(0, 52, 14, 0.7);
   --forest-60: rgba(0, 52, 14, 0.6);
   --leaf: #47960a;
-  --leaf-soft: #eef6e6;
-  --bg: #ffffff;
-  --bg-tint: #f6faf2;
+  --leaf-deep: #3a7d08;
+  --bg: #f7fbf1;
 
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
+  /* English: Instrument Serif headings + Geist text */
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --display-weight: 400;
+  --display-leading: 1;
+  --display-tracking: -0.02em;
+  --accent-style: italic;
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hindi: Anek Devanagari — headings thode bold, line-height zyada (matra kat na jaaye) */
+html[lang="hi"] {
+  --font-display: var(--font-anek), "Noto Sans Devanagari", sans-serif;
+  --font-body: var(--font-anek), "Noto Sans Devanagari", sans-serif;
+  --display-weight: 600;
+  --display-leading: 1.2;
+  --display-tracking: -0.01em;
+  --accent-style: normal;
 }
 
 *,
@@ -34,7 +49,7 @@ body {
 body {
   background: var(--bg);
   color: var(--forest);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

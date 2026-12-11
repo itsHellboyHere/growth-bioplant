@@ -1,10 +1,14 @@
-// Single source of truth for brand + site details.
-// Update these once the domain / contact info is final.
+// Brand + site details — ek hi jagah. Domain / contact final hone pe yahin update karo.
 export const site = {
   name: "Growth Bioplant",
-  tagline: "Your Trusted Plant Nursery",
-  description:
-    "Growth Bioplant — a trusted plant nursery with over a decade of experience growing healthy, high-quality plants.",
+  tagline: {
+    hi: "आपकी भरोसेमंद पौधों की नर्सरी",
+    en: "Your Trusted Plant Nursery",
+  },
+  description: {
+    hi: "Growth Bioplant — 10 से अधिक वर्षों के अनुभव के साथ स्वस्थ और उत्तम गुणवत्ता वाले पौधे उगाने वाली भरोसेमंद नर्सरी।",
+    en: "Growth Bioplant — a trusted plant nursery with over a decade of experience growing healthy, high-quality plants.",
+  },
   foundedYear: 2016,
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -14,6 +18,6 @@ export const site = {
   colors: {
     forest: "#00340e",
     leaf: "#47960a",
-    background: "#ffffff",
+    background: "#f7fbf1",
   },
 };

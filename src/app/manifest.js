@@ -4,7 +4,8 @@ export default function manifest() {
   return {
     name: site.name,
     short_name: "Growth Bioplant",
-    description: site.description,
+    lang: "hi",
+    description: site.description.en,
     start_url: "/",
     display: "standalone",
     background_color: site.colors.background,

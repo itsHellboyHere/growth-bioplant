@@ -1,0 +1,45 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 15% 20%, #d9efc2 0%, transparent 70%),
+    radial-gradient(50% 45% at 85% 15%, #e9f6dc 0%, transparent 70%),
+    radial-gradient(55% 50% at 80% 85%, #a8d67a 0%, transparent 70%),
+    radial-gradient(45% 40% at 20% 90%, #cde8ad 0%, transparent 70%),
+    var(--bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: fadeIn 1.6s var(--ease-apple) 0.2s forwards;
+}
+
+/* Beech mein halki safedi — text ke peeche contrast */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    55% 45% at 50% 48%,
+    rgba(253, 252, 245, 0.72) 0%,
+    rgba(253, 252, 245, 0.35) 55%,
+    rgba(253, 252, 245, 0) 100%
+  );
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}

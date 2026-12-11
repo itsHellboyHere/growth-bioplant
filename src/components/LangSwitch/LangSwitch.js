@@ -29,7 +29,7 @@ export default function LangSwitch({ lang }) {
           className={`${styles.option} ${l === lang ? styles.active : ""}`}
           scroll={false}
         >
-          {LOCALE_LABELS[l].short}
+          <span className={styles.label}>{LOCALE_LABELS[l].short}</span>
         </Link>
       ))}
     </nav>

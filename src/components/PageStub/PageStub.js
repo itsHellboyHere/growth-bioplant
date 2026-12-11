@@ -15,7 +15,7 @@ export default function PageStub({ lang, page }) {
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {tr(t.back, lang)}
+        <span className={styles.label}>{tr(t.back, lang)}</span>
       </Link>
     </main>
   );

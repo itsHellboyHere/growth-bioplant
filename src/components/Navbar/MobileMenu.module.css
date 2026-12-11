@@ -147,6 +147,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
+  line-height: 1;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(196, 85, 47, 0.3);
   transition: transform 0.25s var(--ease-apple);
 }
@@ -176,4 +177,12 @@
 
 :global(html[lang="hi"]) .meta {
   letter-spacing: 0;
+}
+
+.ctaLabel {
+  text-box: trim-both cap alphabetic;
+}
+
+.ctaLabel:lang(hi) {
+  translate: 0 0.09em;
 }

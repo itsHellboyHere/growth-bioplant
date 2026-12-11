@@ -70,6 +70,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.01em;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(196, 85, 47, 0.3);
   transition:
@@ -132,4 +133,14 @@
     transform: translateY(0);
     filter: blur(0);
   }
+}
+
+/* Text ko optically center karo — font ki faltu upar/neeche ki jagah hatao */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Devanagari: matra upar nikalti hai — halka neeche khiska ke optical center */
+.label:lang(hi) {
+  translate: 0 0.09em;
 }

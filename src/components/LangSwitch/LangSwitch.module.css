@@ -31,13 +31,20 @@
   padding: 0 14px;
   display: grid;
   place-items: center;
-  font-family: var(--font-anek), var(--font-geist), sans-serif;
-  font-size: 14px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 13px;
+  line-height: 1;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--soil-700);
   transition: color 0.3s var(--ease-apple);
   -webkit-tap-highlight-color: transparent;
+}
+
+/* "हिं" apne Devanagari font mein, "EN" Geist mein — page ki language kuch bhi ho */
+.option:lang(hi) {
+  font-family: var(--font-anek), sans-serif;
+  font-size: 15px;
 }
 
 .option:hover {
@@ -53,4 +60,14 @@
   outline: 2px solid var(--terracotta-500);
   outline-offset: 2px;
   border-radius: 999px;
+}
+
+/* Text ko optically center karo — font ki faltu upar/neeche ki jagah hatao */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Devanagari: matra upar nikalti hai — halka neeche khiska ke optical center */
+.label:lang(hi) {
+  translate: 0 0.09em;
 }

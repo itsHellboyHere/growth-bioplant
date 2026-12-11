@@ -27,7 +27,7 @@ export default async function ComingSoon({ lang }) {
 
         <p className={styles.eyebrow}>
           <span className={styles.dot} aria-hidden="true" />
-          {tr(T.eyebrow, lang).replace("{years}", years)}
+          <span className={styles.label}>{tr(T.eyebrow, lang).replace("{years}", years)}</span>
         </p>
 
         <h1 className={styles.title}>

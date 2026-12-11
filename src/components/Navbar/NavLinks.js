@@ -74,7 +74,7 @@ export default function NavLinks({ lang, items, activeHref, label }) {
                 aria-current={active ? "page" : undefined}
                 className={`${styles.link} ${active ? styles.active : ""}`}
               >
-                {tr(item.label, lang)}
+                <span className={styles.label}>{tr(item.label, lang)}</span>
               </Link>
             </li>
           );

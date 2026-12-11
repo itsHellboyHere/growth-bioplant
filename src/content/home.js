@@ -131,37 +131,36 @@ export const HOME = {
     ],
   },
 
-  // "हाथ से बाग़ तक" — scroll ke saath video frames (public/scroll, scripts/build-scroll-frames.sh)
-  orchard: {
+  // "पौध" reveal — poori screen ka video ek bade shabd mein simat jaata hai
+  // Video = scroll ke saath chalte frames (public/scroll, scripts/build-scroll-frames.sh)
+  paudh: {
     frames: { count: 60, desktop: "/scroll/d/", mobile: "/scroll/m/" },
-    eyebrow: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
-    beats: [
-      {
-        lead: { hi: "एक पौधा,", en: "One sapling," },
-        accent: { hi: "पूरी देखभाल से।", en: "raised with care." },
-      },
-      {
-        lead: { hi: "हज़ारों पौधे,", en: "Thousands more," },
-        accent: { hi: "हर मौसम तैयार।", en: "ready every season." },
-      },
-      {
-        lead: { hi: "पूरा बाग़,", en: "A whole orchard," },
-        accent: { hi: "आपके खेत के लिए।", en: "for your farm." },
-        text: {
-          hi: "थोक में स्वस्थ पौधे — पूरे उत्तर प्रदेश में डिलीवरी।",
-          en: "Healthy saplings in bulk — delivered across Uttar Pradesh.",
-        },
-      },
-    ],
-    steps: [
-      { hi: "पौधा", en: "Sapling" },
-      { hi: "नर्सरी", en: "Nursery" },
-      { hi: "बाग़", en: "Orchard" },
-    ],
+    // Bada shabd jiske andar video dikhta hai (client ki tagline: "पौध नर्सरी")
+    word: { hi: "पौध", en: "Grow" },
+    caption: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
+    sub: { hi: "2016 से, हर पौधा हाथ से तैयार।", en: "Since 2016, every sapling raised by hand." },
+    // Gradient wale paudhe — tone = CSS mein rang
+    plants: {
+      hi: [
+        { text: "अमरूद.", tone: "guava" },
+        { text: "आम.", tone: "mango" },
+        { text: "सेब-बेर.", tone: "ber" },
+      ],
+      en: [
+        { text: "Guava.", tone: "guava" },
+        { text: "Mango.", tone: "mango" },
+        { text: "Apple ber.", tone: "ber" },
+      ],
+    },
+    headline: { hi: "आपका खेत, हमारी पौध।", en: "Your farm. Our saplings." },
+    more: {
+      hi: "साथ में नींबू, कटहल और एग्रोफॉरेस्ट्री के पौधे भी — थोक में।",
+      en: "Plus lemon, jackfruit and agroforestry saplings — in bulk.",
+    },
     call: { hi: "थोक ऑर्डर के लिए कॉल करें", en: "Call for bulk orders" },
     alt: {
-      hi: "किसान के हाथ में अमरूद का पौधा, फिर पूरी नर्सरी का ऊपर से नज़ारा",
-      en: "A farmer holding a guava sapling, pulling back to an aerial view of the whole nursery",
+      hi: "किसान के हाथ में पौधा, फिर पूरी नर्सरी का ऊपर से नज़ारा",
+      en: "A farmer holding a sapling, pulling back to an aerial view of the whole nursery",
     },
   },
 };

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Instrument_Serif, Geist, Anek_Devanagari } from "next/font/google";
+import { Fraunces, Geist, Anek_Devanagari } from "next/font/google";
 import "../globals.css";
 import { LOCALES, hasLocale, tr } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
@@ -7,14 +7,14 @@ import { COMING_SOON } from "@/content/comingSoon";
 import { site } from "@/lib/site";
 
 /* ---------- Fonts ----------
-   English: Instrument Serif (headings, italic accent) + Geist (text, buttons)
+   English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
    Hindi:   Anek Devanagari (headings + text)
    <html lang> se globals.css sahi font chunta hai */
-const instrument = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -30,7 +30,7 @@ const anek = Anek_Devanagari({
   display: "swap",
 });
 
-const fontVariables = [instrument, geist, anek].map((f) => f.variable).join(" ");
+const fontVariables = [fraunces, geist, anek].map((f) => f.variable).join(" ");
 
 /* Dono languages build time pe hi ban jaati hain (fast + SEO) */
 export function generateStaticParams() {

@@ -1,24 +1,50 @@
+/* =========================================================
+   Growth Bioplant — "Soil to Sprout" theme
+   Sand (zameen) · Terracotta (gamla) · Soil (text) · Sprout (logo green)
+   ========================================================= */
 :root {
-  --forest: #00340e;
-  --forest-80: rgba(0, 52, 14, 0.8);
-  --forest-70: rgba(0, 52, 14, 0.7);
-  --forest-60: rgba(0, 52, 14, 0.6);
-  --leaf: #47960a;
-  --leaf-deep: #3a7d08;
-  --bg: #f7fbf1;
+  /* Sand — backgrounds */
+  --sand-50: #fbf6ee;
+  --sand-100: #f4eadb;
+  --sand-200: #e9d9c1;
 
-  /* English: Instrument Serif headings + Geist text */
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  /* Terracotta — accent, buttons */
+  --clay-200: #f2c7ae;
+  --terracotta-500: #c4552f;
+  --terracotta-600: #a94524;
+  --terracotta-700: #8e3a1f;
+
+  /* Soil — text */
+  --soil-900: #2a1a12;
+  --soil-700: #5a4234;
+  --soil-500: #8a7364;
+
+  /* Sprout — brand green (logo se) */
+  --sprout-500: #47960a;
+  --sprout-700: #2f6a05;
+  --sprout-100: #e3edcf;
+
+  /* Butter — warm highlight */
+  --butter-200: #f6dfa0;
+
+  --line: rgba(42, 26, 18, 0.1);
+
+  /* Gradients */
+  --grad-soil-sprout: linear-gradient(100deg, var(--terracotta-500) 0%, #b86a24 45%, var(--sprout-500) 100%);
+  --grad-arch: linear-gradient(180deg, var(--butter-200) 0%, var(--clay-200) 55%, rgba(242, 199, 174, 0) 100%);
+
+  /* English: Fraunces (headings) + Geist (text) */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-body: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --display-weight: 400;
+  --display-weight: 420;
   --display-leading: 1;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.025em;
   --accent-style: italic;
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hindi: Anek Devanagari — headings thode bold, line-height zyada (matra kat na jaaye) */
+/* Hindi: Anek Devanagari — line-height zyada taaki matra na kate */
 html[lang="hi"] {
   --font-display: var(--font-anek), "Noto Sans Devanagari", sans-serif;
   --font-body: var(--font-anek), "Noto Sans Devanagari", sans-serif;
@@ -47,8 +73,8 @@ body {
 }
 
 body {
-  background: var(--bg);
-  color: var(--forest);
+  background: var(--sand-50);
+  color: var(--soil-900);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -66,8 +92,8 @@ a {
 }
 
 ::selection {
-  background: var(--leaf);
-  color: #fff;
+  background: var(--terracotta-500);
+  color: var(--sand-50);
 }
 
 @media (prefers-reduced-motion: reduce) {

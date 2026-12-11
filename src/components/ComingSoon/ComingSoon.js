@@ -2,7 +2,7 @@ import Image from "next/image";
 import { tr } from "@/i18n/config";
 import { site } from "@/lib/site";
 import { COMING_SOON as T } from "@/content/comingSoon";
-import MeshBackground from "@/components/MeshBackground/MeshBackground";
+import Backdrop from "@/components/Backdrop/Backdrop";
 import LangSwitch from "@/components/LangSwitch/LangSwitch";
 import styles from "./ComingSoon.module.css";
 
@@ -14,21 +14,27 @@ export default async function ComingSoon({ lang }) {
 
   return (
     <main className={styles.page}>
-      <MeshBackground />
+      <Backdrop />
 
       <header className={styles.topbar}>
+        <span className={styles.est}>
+          {tr(T.est, lang)} {site.foundedYear}
+        </span>
         <LangSwitch lang={lang} />
       </header>
 
       <section className={styles.card}>
-        <Image
-          src="/brand/logo.png"
-          alt={`${site.name} — ${tr(site.tagline, lang)}`}
-          width={640}
-          height={505}
-          priority
-          className={styles.logo}
-        />
+        {/* Greenhouse jaisa arch — logo ke peeche */}
+        <div className={styles.arch}>
+          <Image
+            src="/brand/logo.png"
+            alt={`${site.name} — ${tr(site.tagline, lang)}`}
+            width={640}
+            height={505}
+            priority
+            className={styles.logo}
+          />
+        </div>
 
         <p className={styles.eyebrow}>
           <span className={styles.dot} aria-hidden="true" />

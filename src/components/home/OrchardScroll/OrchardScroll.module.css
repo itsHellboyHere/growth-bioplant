@@ -1,0 +1,276 @@
+/* =========================================================
+   "हाथ से बाग़ तक" — pinned scroll + canvas frames
+   ========================================================= */
+.track {
+  position: relative;
+  height: 360svh;
+}
+
+.track[data-static] {
+  height: auto;
+}
+
+/* Stage: sticky, shuru mein gol card → poori screen (--open 0 → 1, JS se) */
+.track > [data-stage] {
+  --open: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1f140e;
+  clip-path: inset(
+    calc((1 - var(--open)) * 3.5svh)
+    calc((1 - var(--open)) * 4vw)
+    round calc((1 - var(--open)) * 36px)
+  );
+}
+
+.track[data-static] > [data-stage] {
+  position: relative;
+  min-height: 100svh;
+  clip-path: none;
+}
+
+.track > [data-stage] > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-apple);
+}
+
+.track > [data-stage] > canvas[data-ready] {
+  opacity: 1;
+}
+
+/* Neeche aur left se andhera — text padhne layak */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(31, 20, 14, 0.35) 0%, rgba(31, 20, 14, 0) 26%, rgba(31, 20, 14, 0) 45%, rgba(31, 20, 14, 0.82) 100%),
+    linear-gradient(90deg, rgba(31, 20, 14, 0.4) 0%, rgba(31, 20, 14, 0) 60%);
+  pointer-events: none;
+}
+
+/* ---------- Eyebrow (shuru mein) ---------- */
+.eyebrow {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: rgba(31, 20, 14, 0.35);
+  border: 1px solid rgba(251, 246, 238, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--sand-50);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6e07f;
+  box-shadow: 0 0 0 4px rgba(182, 224, 127, 0.2);
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* ---------- Beats (ek ke upar ek, scroll se badalte) ---------- */
+.beats {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 70px);
+  display: grid;
+}
+
+.beat {
+  grid-area: 1 / 1;
+  align-self: end;
+  max-width: 720px;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(38px, 9vw, 88px);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--sand-50);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(31, 20, 14, 0.4);
+}
+
+/* Gradient — matra/italic na kate */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: linear-gradient(100deg, #f6dfa0 0%, #e9b77a 45%, #b6e07f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.text {
+  margin-top: 14px;
+  max-width: 440px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.55;
+  color: rgba(251, 246, 238, 0.85);
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Static mode: saare beats nahi, sirf aakhri (JS set karta hai) */
+
+/* ---------- Progress rail ---------- */
+.rail {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.rail::before,
+.railFill {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(251, 246, 238, 0.22);
+}
+
+.railFill {
+  background: linear-gradient(90deg, #f6dfa0, #b6e07f);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step:first-of-type {
+  align-items: flex-start;
+}
+
+.step:last-of-type {
+  align-items: flex-end;
+}
+
+.stepDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b281d;
+  border: 2px solid rgba(251, 246, 238, 0.45);
+  transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
+}
+
+.step[data-on] .stepDot {
+  background: #b6e07f;
+  border-color: #b6e07f;
+  transform: scale(1.2);
+}
+
+.stepLabel {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(251, 246, 238, 0.55);
+  transition: color 0.4s var(--ease-apple);
+}
+
+.step[data-on] .stepLabel {
+  color: var(--sand-50);
+}
+
+:global(html[lang="hi"]) .stepLabel {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .track {
+    height: 420svh;
+  }
+
+  .eyebrow {
+    top: 112px;
+    left: 48px;
+  }
+
+  .beats {
+    left: 48px;
+    right: 48px;
+    bottom: 104px;
+  }
+
+  .rail {
+    left: 48px;
+    right: auto;
+    width: min(420px, 40vw);
+    bottom: 40px;
+  }
+}
+
+/* Phone landscape — kam jagah */
+@media (max-height: 500px) {
+  .title {
+    font-size: clamp(28px, 9svh, 40px);
+  }
+
+  .text {
+    display: none;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+}

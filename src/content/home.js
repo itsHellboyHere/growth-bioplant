@@ -130,4 +130,38 @@ export const HOME = {
       },
     ],
   },
+
+  // "हाथ से बाग़ तक" — scroll ke saath video frames (public/scroll, scripts/build-scroll-frames.sh)
+  orchard: {
+    frames: { count: 60, desktop: "/scroll/d/", mobile: "/scroll/m/" },
+    eyebrow: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
+    beats: [
+      {
+        lead: { hi: "एक पौधा,", en: "One sapling," },
+        accent: { hi: "पूरी देखभाल से।", en: "raised with care." },
+      },
+      {
+        lead: { hi: "हज़ारों पौधे,", en: "Thousands more," },
+        accent: { hi: "हर मौसम तैयार।", en: "ready every season." },
+      },
+      {
+        lead: { hi: "पूरा बाग़,", en: "A whole orchard," },
+        accent: { hi: "आपके खेत के लिए।", en: "for your farm." },
+        text: {
+          hi: "थोक में स्वस्थ पौधे — पूरे उत्तर प्रदेश में डिलीवरी।",
+          en: "Healthy saplings in bulk — delivered across Uttar Pradesh.",
+        },
+      },
+    ],
+    steps: [
+      { hi: "पौधा", en: "Sapling" },
+      { hi: "नर्सरी", en: "Nursery" },
+      { hi: "बाग़", en: "Orchard" },
+    ],
+    call: { hi: "थोक ऑर्डर के लिए कॉल करें", en: "Call for bulk orders" },
+    alt: {
+      hi: "किसान के हाथ में अमरूद का पौधा, फिर पूरी नर्सरी का ऊपर से नज़ारा",
+      en: "A farmer holding a guava sapling, pulling back to an aerial view of the whole nursery",
+    },
+  },
 };

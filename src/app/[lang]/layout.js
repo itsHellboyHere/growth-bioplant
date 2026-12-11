@@ -3,7 +3,7 @@ import { Fraunces, Geist, Anek_Devanagari } from "next/font/google";
 import "../globals.css";
 import { LOCALES, hasLocale, tr } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
-import { COMING_SOON } from "@/content/comingSoon";
+import { HOME } from "@/content/home";
 import { site } from "@/lib/site";
 import Backdrop from "@/components/Backdrop/Backdrop";
 import Navbar from "@/components/Navbar/Navbar";
@@ -42,7 +42,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const base = pageMetadata(lang, "/", {
-    title: COMING_SOON.meta.title,
+    title: HOME.meta.title,
     description: site.description,
   });
   return {
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
     applicationName: site.name,
     ...base,
     title: {
-      default: tr(COMING_SOON.meta.title, lang),
+      default: tr(HOME.meta.title, lang),
       template: `%s · ${site.name}`,
     },
   };

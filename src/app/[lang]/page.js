@@ -1,6 +1,12 @@
-import ComingSoon from "@/components/ComingSoon/ComingSoon";
+import Hero from "@/components/home/Hero/Hero";
+import Highlights from "@/components/home/Highlights/Highlights";
 
 export default async function Home({ params }) {
   const { lang } = await params;
-  return <ComingSoon lang={lang} />;
+  return (
+    <main>
+      <Hero lang={lang} />
+      <Highlights lang={lang} />
+    </main>
+  );
 }

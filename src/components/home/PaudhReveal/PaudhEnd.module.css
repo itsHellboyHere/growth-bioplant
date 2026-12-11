@@ -1,0 +1,384 @@
+/* =========================================================
+   "पौध" ki aakhri screen — headline + ginte numbers + chalti patti
+   ========================================================= */
+.end {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  column-gap: clamp(32px, 5vw, 80px);
+  padding: 112px clamp(20px, 5vw, 72px) 120px;
+  pointer-events: none;
+}
+
+/* Scroll se aane wali har cheez — shuru mein chhupi (JS dikhata hai) */
+.end [data-in] {
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+/* ---------- Baayein: headline ---------- */
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: clamp(14px, 2.4vh, 22px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  color: rgba(251, 246, 238, 0.88);
+  background: rgba(251, 246, 238, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.16);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6e07f;
+  box-shadow: 0 0 0 4px rgba(182, 224, 127, 0.2);
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.title {
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--sand-50);
+  text-wrap: balance;
+}
+
+/* Gradient — matra/italic na kate */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: linear-gradient(100deg, #f6dfa0 0%, #e9b77a 45%, #b6e07f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.line {
+  max-width: 38ch;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(251, 246, 238, 0.72);
+}
+
+.copy > * {
+  max-width: 100%;
+}
+
+.cta {
+  margin-top: 4px;
+}
+
+.ctaFull,
+.ctaShort {
+  display: flex;
+}
+
+.ctaShort {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .ctaFull {
+    display: none;
+  }
+
+  .ctaShort {
+    display: flex;
+  }
+}
+
+/* ---------- Daayein: ginte numbers ---------- */
+.stats {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: clamp(16px, 2.4vh, 24px) 24px clamp(16px, 2.4vh, 24px) 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(251, 246, 238, 0.07), rgba(251, 246, 238, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.12);
+  overflow: hidden;
+}
+
+/* Baayein patli hari kalam */
+.stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #f6dfa0, #b6e07f);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.3rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--sand-50);
+}
+
+/* Hindi mein bhi number Fraunces mein — Rozha ke ank alag dikhte */
+:global(html[lang="hi"]) .number {
+  font-family: var(--font-fraunces), serif;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.35;
+  color: rgba(251, 246, 238, 0.66);
+}
+
+/* ---------- Neeche: chalti patti ---------- */
+.marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  pointer-events: auto;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 38s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  padding-right: 10px;
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(251, 246, 238, 0.86);
+  background: rgba(251, 246, 238, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.12);
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.guava {
+  background: #f4a39a;
+}
+
+.mango {
+  background: #f6b941;
+}
+
+.ber {
+  background: #9fcf5a;
+}
+
+.lemon {
+  background: #f3e27a;
+}
+
+.leaf {
+  background: #6fae3d;
+}
+
+.wood {
+  background: #c4552f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+/* Stats column ki chaudai simit — beech mein khaali jagah kam */
+.stats {
+  justify-self: end;
+  width: min(100%, 440px);
+}
+
+/* ---------- Phone / tablet (khada): upar se neeche ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .end {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: clamp(18px, 3vh, 28px);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 18px 96px;
+  }
+
+  .title {
+    max-width: none;
+    font-size: clamp(1.8rem, 0.9rem + 5vw, 3.2rem);
+  }
+
+  .stats {
+    justify-self: stretch;
+    width: 100%;
+    gap: 8px;
+  }
+
+  /* Number + label ek line mein — kam oonchai */
+  .stat {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+    padding: 12px 16px 12px 20px;
+    border-radius: 18px;
+  }
+
+  .stat::before {
+    top: 12px;
+    bottom: 12px;
+  }
+
+  .number {
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem);
+  }
+
+  .statLabel {
+    font-size: 14px;
+  }
+
+  .marquee {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  }
+
+  .chip {
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+/* Chhoti oonchai (chhota phone / landscape) — line chhupao */
+@media (max-height: 700px) {
+  .line {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .eyebrow {
+    display: none;
+  }
+
+  .stat {
+    padding-block: 8px;
+  }
+}
+
+/* Phone landscape — do column, sab chhota */
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .end {
+    padding: 72px 28px 68px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 8svh, 2.2rem);
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stat {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+    padding: 6px 14px 6px 18px;
+    border-radius: 14px;
+  }
+
+  .stat::before {
+    top: 8px;
+    bottom: 8px;
+  }
+
+  .number {
+    font-size: 1.35rem;
+  }
+
+  .statLabel {
+    font-size: 13px;
+  }
+
+  .marquee {
+    bottom: 12px;
+  }
+
+  .chip {
+    height: 32px;
+    font-size: 13px;
+  }
+}

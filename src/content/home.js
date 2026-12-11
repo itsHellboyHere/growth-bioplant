@@ -142,23 +142,32 @@ export const HOME = {
     word: { hi: "पौध", en: "Grow" },
     caption: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
     sub: { hi: "2016 से, हर पौधा हाथ से तैयार।", en: "Since 2016, every sapling raised by hand." },
-    // Gradient wale paudhe — tone = CSS mein rang
-    plants: {
-      hi: [
-        { text: "अमरूद.", tone: "guava" },
-        { text: "आम.", tone: "mango" },
-        { text: "सेब-बेर.", tone: "ber" },
+    // Aakhri screen — headline + ginte hue numbers + chalti patti (21st.dev: Number Ticker + Marquee)
+    end: {
+      eyebrow: { hi: "क्यों Growth Bioplant", en: "Why Growth Bioplant" },
+      lead: { hi: "आपका खेत,", en: "Your farm," },
+      accent: { hi: "हमारी पौध।", en: "our saplings." },
+      line: {
+        hi: "कलमी फलदार और वन पौधे — थोक में, पूरे उत्तर प्रदेश में डिलीवरी।",
+        en: "Grafted fruit and forestry saplings — in bulk, delivered across Uttar Pradesh.",
+      },
+      // TODO: client se asli numbers lene hain (abhi placeholder)
+      stats: [
+        { to: 10, suffix: "+", label: { hi: "साल का भरोसा", en: "years of trust" } },
+        { to: 40, suffix: "+", label: { hi: "फल व वन पौधों की किस्में", en: "fruit & forestry varieties" } },
+        { to: 150000, suffix: "+", label: { hi: "पौधे हर सीज़न", en: "saplings every season" } },
       ],
-      en: [
-        { text: "Guava.", tone: "guava" },
-        { text: "Mango.", tone: "mango" },
-        { text: "Apple ber.", tone: "ber" },
+      // Chalti patti — tone = dot ka rang
+      varieties: [
+        { hi: "ताइवान पिंक अमरूद", en: "Taiwan Pink Guava", tone: "guava" },
+        { hi: "आम", en: "Mango", tone: "mango" },
+        { hi: "सेब-बेर", en: "Apple Ber", tone: "ber" },
+        { hi: "नींबू", en: "Lemon", tone: "lemon" },
+        { hi: "कटहल", en: "Jackfruit", tone: "leaf" },
+        { hi: "सागौन", en: "Teak", tone: "wood" },
+        { hi: "महोगनी", en: "Mahogany", tone: "wood" },
+        { hi: "पपीता", en: "Papaya", tone: "mango" },
       ],
-    },
-    headline: { hi: "आपका खेत, हमारी पौध।", en: "Your farm. Our saplings." },
-    more: {
-      hi: "साथ में नींबू, कटहल और एग्रोफॉरेस्ट्री के पौधे भी — थोक में।",
-      en: "Plus lemon, jackfruit and agroforestry saplings — in bulk.",
     },
     call: { hi: "थोक ऑर्डर के लिए कॉल करें", en: "Call for bulk orders" },
     alt: {

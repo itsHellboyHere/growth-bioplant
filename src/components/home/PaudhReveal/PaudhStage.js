@@ -10,7 +10,8 @@ import styles from "./PaudhReveal.module.css";
    1. Poori screen pe nursery ka drone video (loop mein chalta, SNP jaisa)
    2. Scroll pe video ek bade shabd ("पौध" / "Grow") ke andar simat jaata hai
       (canvas pe mitti rang ka parda, shabd ki shape ka ched — usme se video)
-   3. Video bujhta hai, gradient mein "अमरूद. आम. सेब-बेर." + headline + call button
+   3. Video bujhta hai → aakhri screen (PaudhEnd): headline + call, ginte numbers, chalti patti
+      Aakhri screen ki har cheez pe data-in="a,b" (kab aaye) · data-count (number ginti)
    Sab kuch ek scroll value (0→1) se; progress scroll ke peeche smooth chalta hai
    ========================================================= */
 
@@ -24,7 +25,7 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const range = (s, [a, b]) => clamp01((s - a) / (b - a));
 
-export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, plants, headline, more, alt, cta }) {
+export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, alt, children }) {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
   const mediaRef = useRef(null);
@@ -33,10 +34,7 @@ export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, pla
   const textRef = useRef(null);
   const captionRef = useRef(null);
   const subRef = useRef(null);
-  const plantRefs = useRef([]);
-  const headRef = useRef(null);
-  const moreRef = useRef(null);
-  const ctaRef = useRef(null);
+  const endRef = useRef(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -48,6 +46,20 @@ export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, pla
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection?.saveData === true;
     const useVideo = !reduceMotion && !saveData;
+
+    // Aakhri screen ki layers + numbers (data attributes se)
+    const pair = (v) => v.split(",").map(Number);
+    const layers = [...endRef.current.querySelectorAll("[data-in]")].map((el) => ({
+      el,
+      r: pair(el.dataset.in),
+      interactive: el.hasAttribute("data-interactive"),
+    }));
+    const counters = [...endRef.current.querySelectorAll("[data-count]")].map((el) => ({
+      el,
+      to: Number(el.dataset.count),
+      r: pair(el.dataset.run),
+      last: -1,
+    }));
 
     let disposed = false;
     let geo = null;
@@ -184,21 +196,21 @@ export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, pla
       const subOut = range(s, T.subOut);
       setLayer(subRef.current, subIn * (1 - subOut), (1 - subIn) * 18 - subOut * 12, (1 - subIn) * 6);
 
-      // 4. Paudhe — ek ke baad ek, neeche se + blur se saaf
-      plantRefs.current.forEach((el, i) => {
-        const a = T.plantsStart + i * T.plantsGap;
-        const p = easeOut(range(s, [a, a + T.plantsDur]));
-        setLayer(el, p, (1 - p) * 40, (1 - p) * 10);
-      });
+      // 4. Aakhri screen — har layer apne samay pe, neeche se + blur se saaf
+      for (const { el, r, interactive } of layers) {
+        const p = easeOut(range(s, r));
+        setLayer(el, p, (1 - p) * 28, (1 - p) * 8);
+        if (interactive) el.style.pointerEvents = p > 0.6 ? "auto" : "none";
+      }
 
-      // 5. Headline + line + call button
-      const h = easeOut(range(s, T.headIn));
-      setLayer(headRef.current, h, (1 - h) * 24, (1 - h) * 6);
-      const m = easeOut(range(s, T.moreIn));
-      setLayer(moreRef.current, m, (1 - m) * 18);
-      const c = easeOut(range(s, T.ctaIn));
-      setLayer(ctaRef.current, c, (1 - c) * 14);
-      ctaRef.current.style.pointerEvents = c > 0.6 ? "auto" : "none";
+      // 5. Numbers 0 se ginte hue (21st.dev Number Ticker jaisa, scroll se chalta)
+      for (const c of counters) {
+        const v = Math.round(c.to * easeOut(range(s, c.r)));
+        if (v !== c.last) {
+          c.last = v;
+          c.el.textContent = v.toLocaleString("en-IN");
+        }
+      }
     }
 
     // ---------- Scroll → progress (smooth, GSAP "scrub" jaisa) ----------
@@ -297,31 +309,7 @@ export default function PaudhStage({ lang, video: VIDEO, word, caption, sub, pla
           {sub}
         </p>
 
-        <div className={styles.end}>
-          <p className={styles.plants}>
-            <span className="sr-only">{word}. </span>
-            {plants.map((p, i) => (
-              <span
-                key={p.text}
-                ref={(el) => {
-                  plantRefs.current[i] = el;
-                }}
-                className={`${styles.plant} ${styles[p.tone]}`}
-              >
-                {p.text}
-              </span>
-            ))}
-          </p>
-          <h2 id="paudh-title" ref={headRef} className={styles.head}>
-            {headline}
-          </h2>
-          <p ref={moreRef} className={styles.more}>
-            {more}
-          </p>
-          <div ref={ctaRef} className={styles.cta}>
-            {cta}
-          </div>
-        </div>
+        <div ref={endRef}>{children}</div>
       </div>
     </section>
   );

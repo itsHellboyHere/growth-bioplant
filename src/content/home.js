@@ -1,6 +1,5 @@
 // Home page ka saara text + images — { hi, en }. {years} apne aap bhar jaata hai.
-// Images: src null hai to placeholder dikhta hai. GPT se image banake public/images/home/ mein daalo
-// aur yahan src bhar do (jaise "/images/home/nursery-rows.webp").
+// Images: public/images/home/ — ChatGPT se generate (Creator Monk account). src null karo to placeholder dikhega.
 export const HOME = {
   meta: {
     title: {
@@ -33,19 +32,19 @@ export const HOME = {
     images: {
       // Beech wala arch → scroll pe poori screen. Landscape 16:9, 2400×1350
       main: {
-        src: null,
+        src: "/images/home/nursery-rows.webp",
         alt: { hi: "नर्सरी में ग्रो बैग में अमरूद के पौधों की कतारें", en: "Rows of guava saplings in grow bags at the nursery" },
         placeholder: "GPT · nursery rows · 16:9",
       },
       // Left tilted card. Portrait 4:5, 1200×1500
       left: {
-        src: null,
+        src: "/images/home/pink-guava.webp",
         alt: { hi: "कटा हुआ ताइवान पिंक अमरूद", en: "Taiwan Pink guava cut in half" },
         placeholder: "GPT · pink guava · 4:5",
       },
       // Right tilted card. Portrait 4:5, 1200×1500
       right: {
-        src: null,
+        src: "/images/home/sapling-hands.webp",
         alt: { hi: "हाथों में ग्रो बैग वाला पौधा", en: "Hands holding a sapling in a grow bag" },
         placeholder: "GPT · sapling in hands · 4:5",
       },

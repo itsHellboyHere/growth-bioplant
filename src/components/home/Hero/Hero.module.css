@@ -195,10 +195,12 @@
   animation: archIn 1.3s var(--ease-apple) 0.35s both;
 }
 
+/* Shuru mein photo neeche khiski hui — arch mein patte dikhein, sirf grow-bags nahi.
+   Scroll ke saath apni jagah aa jaati hai + halka zoom-out */
 .archMedia {
   position: absolute;
   inset: 0;
-  transform: scale(calc(1.18 - var(--e) * 0.18));
+  transform: translateY(calc((1 - var(--e)) * 24%)) scale(calc(1.12 - var(--e) * 0.12));
   transform-origin: 50% 100%;
 }
 

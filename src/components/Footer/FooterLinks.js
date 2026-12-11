@@ -9,10 +9,10 @@ import SocialIcon from "./SocialIcon";
 import styles from "./FooterLinks.module.css";
 
 // Halka sand panel: brand + about + social | Pages | Plants | Contact
-export default function FooterLinks({ lang }) {
+export default function FooterLinks({ lang, tone = "light" }) {
   const { contact, social } = site;
   return (
-    <div className={styles.links}>
+    <div className={`${styles.links} ${tone === "dark" ? styles.dark : ""}`}>
       <div className={styles.brandCol}>
         <Link href={localize(lang, "/")} className={styles.brand} aria-label={site.name}>
           <Image src="/brand/mark.png" alt="" width={154} height={160} className={styles.mark} />

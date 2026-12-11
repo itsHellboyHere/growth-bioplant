@@ -4,9 +4,9 @@ import { FOOTER as T } from "@/content/footer";
 import BackToTop from "./BackToTop";
 import styles from "./FooterBottom.module.css";
 
-export default function FooterBottom({ lang, year }) {
+export default function FooterBottom({ lang, year, tone = "light" }) {
   return (
-    <div className={styles.bottom}>
+    <div className={`${styles.bottom} ${tone === "dark" ? styles.dark : ""}`}>
       <span>
         © {year} {site.name} · {tr(T.rights, lang)}
       </span>
@@ -16,7 +16,7 @@ export default function FooterBottom({ lang, year }) {
           CreatorMonk
         </a>
       </span>
-      <BackToTop label={tr(T.backToTop, lang)} />
+      <BackToTop label={tr(T.backToTop, lang)} tone={tone} />
     </div>
   );
 }

@@ -42,3 +42,13 @@
 .label:lang(hi) {
   translate: 0 0.09em;
 }
+
+.dark {
+  background: rgba(251, 246, 238, 0.08);
+  border-color: rgba(251, 246, 238, 0.16);
+  color: var(--sand-50);
+}
+
+.dark:hover {
+  background: rgba(251, 246, 238, 0.16);
+}

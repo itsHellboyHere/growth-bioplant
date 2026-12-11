@@ -1,6 +1,6 @@
 .cta {
   position: relative;
-  min-height: clamp(560px, 70svh, 680px);
+  min-height: clamp(400px, 52svh, 480px);
   background: #1f140e;
   isolation: isolate; /* photo (z-index -2) background ke upar rahe */
   display: flex;
@@ -39,7 +39,7 @@
 /* Mobile: upar photo khuli (trolley/kisan dikhein), content neeche */
 .inner {
   width: 100%;
-  padding: 66vw 20px 24px;
+  padding: 60vw 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -73,7 +73,7 @@
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-variation-settings: "SOFT" 100, "opsz" 144;
-  font-size: clamp(42px, 9vw, 96px);
+  font-size: clamp(36px, 8vw, 64px);
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
   text-wrap: balance;
@@ -147,8 +147,8 @@
 /* ---------- Glass visit card ---------- */
 .visit {
   width: 100%;
-  max-width: 380px;
-  padding: 20px;
+  max-width: 340px;
+  padding: 18px;
   border-radius: 22px;
   background: rgba(251, 246, 238, 0.12);
   border: 1px solid rgba(251, 246, 238, 0.2);
@@ -159,15 +159,15 @@
 .visitTitle {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1.2;
 }
 
 .visitList {
-  margin-top: 14px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .visitList dt {
@@ -184,7 +184,7 @@
 }
 
 .directions {
-  margin-top: 16px;
+  margin-top: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;

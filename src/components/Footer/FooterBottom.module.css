@@ -28,3 +28,16 @@
     padding: 22px 0 26px;
   }
 }
+
+.dark {
+  border-top-color: rgba(251, 246, 238, 0.12);
+  color: rgba(251, 246, 238, 0.55);
+}
+
+.dark .credit {
+  color: var(--sand-50);
+}
+
+.dark .credit:hover {
+  color: #b6e07f;
+}

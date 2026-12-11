@@ -1,5 +1,8 @@
 // Footer ka saara text — { hi, en }
 export const FOOTER = {
+  // "photo" = photo CTA card (Option A) · "compact" = gehra rounded-top footer (Option B)
+  variant: "photo",
+
   // Footer ki photo — ChatGPT se (Creator Monk account). Landscape, text left side pe baithta hai
   image: {
     src: "/images/footer/nursery-loading.webp",
@@ -42,6 +45,14 @@ export const FOOTER = {
     pages: { hi: "पेज", en: "Pages" },
     plants: { hi: "हमारे पौधे", en: "Our plants" },
     contact: { hi: "संपर्क", en: "Contact" },
+  },
+  // Option B ki CTA patti
+  strip: {
+    title: { hi: "थोक ऑर्डर? एक कॉल में बात करें।", en: "Ordering in bulk? Let’s talk." },
+    text: {
+      hi: "किस्म, मात्रा और डिलीवरी — सब कुछ फ़ोन पर तय करें।",
+      en: "Varieties, quantities and delivery — sorted in one call.",
+    },
   },
   social: { hi: "हमें फ़ॉलो करें", en: "Follow us" },
   backToTop: { hi: "ऊपर जाएँ", en: "Back to top" },

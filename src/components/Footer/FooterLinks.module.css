@@ -156,3 +156,47 @@
     grid-column: auto;
   }
 }
+
+/* ---------- Dark tone (compact footer) ---------- */
+.dark {
+  color: var(--sand-50);
+  padding-top: 40px;
+}
+
+.dark .word {
+  color: var(--sand-50);
+}
+
+.dark .wordAccent {
+  color: #8fcf4f;
+}
+
+.dark .about,
+.dark .muted {
+  color: rgba(251, 246, 238, 0.66);
+}
+
+.dark .colTitle {
+  color: #e9b77a;
+}
+
+.dark .link,
+.dark .bigLink {
+  color: var(--sand-50);
+}
+
+.dark .link:hover,
+.dark .bigLink:hover {
+  color: #b6e07f;
+}
+
+.dark .socialLink {
+  background: rgba(251, 246, 238, 0.06);
+  border-color: rgba(251, 246, 238, 0.16);
+  color: var(--sand-50);
+}
+
+.dark .socialLink:hover {
+  background: var(--sand-50);
+  color: var(--soil-900);
+}

@@ -1,0 +1,155 @@
+.footer {
+  padding-top: clamp(64px, 10vw, 120px);
+}
+
+/* Page ke andar se uthta gehra panel — upar bade gol kinare */
+.panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0 0;
+  padding: 14px 6px max(6px, env(safe-area-inset-bottom));
+  color: var(--sand-50);
+  background: linear-gradient(180deg, #3b281d 0%, #1f140e 70%);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 35% at 85% 0%, rgba(71, 150, 10, 0.22) 0%, rgba(71, 150, 10, 0) 70%),
+    radial-gradient(45% 30% at 0% 10%, rgba(196, 85, 47, 0.28) 0%, rgba(196, 85, 47, 0) 70%);
+  pointer-events: none;
+}
+
+/* ---------- CTA patti (glass) ---------- */
+.strip {
+  max-width: 1280px;
+  margin: 8px auto 0;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: rgba(251, 246, 238, 0.06);
+  border: 1px solid rgba(251, 246, 238, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stripTitle {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(26px, 6vw, 40px);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+
+.stripText {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(251, 246, 238, 0.7);
+}
+
+.stripActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 7px;
+  border-radius: 999px;
+  background: var(--sand-50);
+  color: var(--soil-900);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.3s var(--ease-apple), background 0.3s var(--ease-apple);
+}
+
+.whatsapp:hover {
+  transform: translateY(-1px);
+  background: #fff;
+}
+
+.whatsapp:focus-visible {
+  outline: 2px solid var(--butter-200);
+  outline-offset: 3px;
+}
+
+.waIcon {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* ---------- Bada wordmark — container units se hamesha fit ---------- */
+.wordWrap {
+  container-type: inline-size;
+  max-width: 1280px;
+  margin: 8px auto 0;
+  padding: 0 14px;
+  overflow: hidden;
+}
+
+.word {
+  display: block;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 800;
+  font-size: 10.9cqw;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(251, 246, 238, 0.2) 0%, rgba(251, 246, 238, 0.02) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .panel {
+    padding: 20px 20px 8px;
+  }
+
+  .strip {
+    padding: 26px 32px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .stripActions {
+    flex-shrink: 0;
+  }
+
+  .wordWrap {
+    padding: 0 28px;
+  }
+}

@@ -1,0 +1,306 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================================
+   CTA — sand background par
+   ========================================================= */
+.cta {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 160px) 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta-600);
+}
+
+:global(html[lang="hi"]) .eyebrow {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(40px, 9vw, 96px);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+  text-wrap: balance;
+}
+
+/* Gradient text — matra/italic na kate */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: var(--grad-soil-sprout);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.text {
+  max-width: 460px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.55;
+  color: var(--soil-700);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 8px;
+  border-radius: 999px;
+  background: var(--soil-900);
+  color: var(--sand-50);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(42, 26, 18, 0.25);
+  transition: transform 0.3s var(--ease-apple), background 0.3s var(--ease-apple);
+}
+
+.whatsapp:hover {
+  transform: translateY(-1px);
+  background: #3b281d;
+}
+
+.whatsapp:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+.waIcon {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* =========================================================
+   Zameen — mitti wala hissa (sabse aage wali pahadi se juda)
+   ========================================================= */
+.ground {
+  position: relative;
+  margin-top: -1px;
+  padding: 8px 20px max(24px, env(safe-area-inset-bottom));
+  color: var(--sand-50);
+  background:
+    radial-gradient(60% 40% at 85% 0%, rgba(71, 150, 10, 0.18) 0%, rgba(71, 150, 10, 0) 70%),
+    linear-gradient(180deg, #3b281d 0%, #1f140e 100%);
+}
+
+.grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* ---------- Brand column ---------- */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.mark {
+  width: 36px;
+  height: auto;
+}
+
+.word {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sand-50);
+}
+
+.wordAccent {
+  margin-top: 3px;
+  color: #8fcf4f;
+}
+
+.about {
+  max-width: 340px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(251, 246, 238, 0.7);
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socialLabel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(251, 246, 238, 0.55);
+}
+
+.socialIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 246, 238, 0.16);
+  color: var(--sand-50);
+  transition: background 0.3s var(--ease-apple), color 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+}
+
+.socialLink:hover {
+  background: var(--sand-50);
+  color: var(--soil-900);
+  transform: translateY(-2px);
+}
+
+/* ---------- Links ---------- */
+.link {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--sand-50);
+  opacity: 0.88;
+  transition: opacity 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
+}
+
+.link:hover {
+  opacity: 1;
+  color: #b6e07f;
+}
+
+.meta {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(251, 246, 238, 0.5);
+}
+
+.plain {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: rgba(251, 246, 238, 0.88);
+}
+
+/* ---------- Bada wordmark ---------- */
+.wordmark {
+  display: block;
+  width: 100%;
+  max-width: 1180px;
+  height: auto;
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  overflow: visible;
+  user-select: none;
+}
+
+.wordmark text {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 800;
+  font-size: 128px;
+  letter-spacing: -0.02em;
+}
+
+.bottom {
+  max-width: 1180px;
+  margin: 20px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(251, 246, 238, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(251, 246, 238, 0.55);
+}
+
+.credit {
+  color: var(--sand-50);
+  font-weight: 600;
+  transition: color 0.3s var(--ease-apple);
+}
+
+.credit:hover {
+  color: #b6e07f;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .ground {
+    padding: 24px 40px 32px;
+  }
+
+  .grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 48px;
+  }
+
+  .brandCol {
+    padding-bottom: 0;
+  }
+
+  .bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

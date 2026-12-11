@@ -7,6 +7,7 @@ import { HOME } from "@/content/home";
 import { site } from "@/lib/site";
 import Backdrop from "@/components/Backdrop/Backdrop";
 import Navbar from "@/components/Navbar/Navbar";
+import Footer from "@/components/Footer/Footer";
 
 /* ---------- Fonts ----------
    English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
@@ -86,6 +87,7 @@ export default async function RootLayout({ children, params }) {
         <Backdrop />
         <Navbar lang={lang} />
         {children}
+        <Footer lang={lang} />
       </body>
     </html>
   );

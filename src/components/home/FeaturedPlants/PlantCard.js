@@ -3,6 +3,7 @@ import Link from "next/link";
 import { localize, tr } from "@/i18n/config";
 import { HOME } from "@/content/home";
 import CallButton from "@/components/CallButton/CallButton";
+import SoilBurst from "./SoilBurst";
 import styles from "./PlantCard.module.css";
 
 // Ek plant card — gradient background (theme) + transparent plant image
@@ -60,8 +61,12 @@ export default function PlantCard({ lang, item, index }) {
           height={1300}
           sizes="(min-width: 900px) 34vw, 70vw"
           className={styles.plant}
+          data-soil-origin
         />
       </div>
+
+      {/* Hover pe mitti uchhalti hai + jaadu ke kan */}
+      <SoilBurst />
     </article>
   );
 }

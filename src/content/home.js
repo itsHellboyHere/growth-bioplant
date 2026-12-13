@@ -21,8 +21,8 @@ export const HOME = {
     // Scroll ke baad poori screen wali photo pe
     caption: { hi: "हमारी मिट्टी से, आपके खेत तक।", en: "From our soil to your farm." },
     captionSub: {
-      hi: "स्वस्थ पौधे · पूरे उत्तर प्रदेश में थोक सप्लाई",
-      en: "Healthy saplings · Bulk supply across Uttar Pradesh",
+      hi: "स्वस्थ पौधे · पूरे भारत में थोक सप्लाई",
+      en: "Healthy saplings · Bulk supply across India",
     },
 
     images: {
@@ -150,8 +150,8 @@ export const HOME = {
       lead: { hi: "आपका खेत,", en: "Your farm," },
       accent: { hi: "हमारी पौध।", en: "our saplings." },
       line: {
-        hi: "क्लोनल यूकेलिप्टस, फलदार और वन पौधे — थोक व खुदरा, पूरे उत्तर प्रदेश में डिलीवरी।",
-        en: "Clonal eucalyptus, fruit and forestry saplings — bulk & retail, delivered across Uttar Pradesh.",
+        hi: "क्लोनल यूकेलिप्टस, फलदार और वन पौधे — थोक व खुदरा, पूरे भारत में डिलीवरी।",
+        en: "Clonal eucalyptus, fruit and forestry saplings — bulk & retail, delivered across India.",
       },
       // TODO: client se asli numbers lene hain (abhi placeholder)
       stats: [
@@ -199,7 +199,7 @@ export const HOME = {
     to: {
       code: { hi: "खेत", en: "FARM" },
       name: { hi: "आपका खेत", en: "Your farm" },
-      sub: { hi: "पूरे UP में", en: "Anywhere in UP" },
+      sub: { hi: "पूरे भारत में", en: "Anywhere in India" },
     },
     // Split-flap: pehle decoys palatte hain, aakhri value pe rukta hai
     fields: [

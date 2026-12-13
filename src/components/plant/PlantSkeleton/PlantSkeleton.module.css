@@ -1,0 +1,95 @@
+/* Detail page ka dhaancha — PlantTop jaisi hi jagah, halki chamak ke saath */
+.wrap {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(110px, 14vh, 140px) clamp(16px, 5vw, 56px) 64px;
+  min-height: 100svh;
+}
+
+.block {
+  display: block;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(42, 26, 18, 0.06) 0%, rgba(42, 26, 18, 0.1) 50%, rgba(42, 26, 18, 0.06) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.crumb {
+  width: 200px;
+  height: 16px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.photo {
+  aspect-ratio: 1;
+  border-radius: 30px;
+}
+
+.info {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.small {
+  width: 120px;
+  height: 14px;
+}
+
+.title {
+  width: 70%;
+  height: 56px;
+}
+
+.line {
+  width: 85%;
+  height: 18px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fact {
+  height: 72px;
+  border-radius: 18px;
+}
+
+.order {
+  height: 190px;
+  border-radius: 24px;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    aspect-ratio: 5 / 4;
+  }
+
+  .wrap {
+    padding-top: calc(92px + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

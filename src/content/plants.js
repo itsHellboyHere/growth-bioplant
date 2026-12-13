@@ -22,7 +22,7 @@ export const PLANTS_PAGE = {
     { icon: "shield", text: { hi: "100% शुद्ध क्लोन", en: "100% true clones" } },
     { icon: "sprout", text: { hi: "रूट ट्रेनर में तैयार", en: "Raised in root trainers" } },
     { icon: "box", text: { hi: "थोक एवं खुदरा", en: "Bulk & retail" } },
-    { icon: "truck", text: { hi: "पूरे UP में डिलीवरी", en: "Delivery across UP" } },
+    { icon: "truck", text: { hi: "पूरे भारत में डिलीवरी", en: "Delivery across India" } },
   ],
 
   goalsTitle: { hi: "आप क्या चाहते हैं?", en: "What do you want?" },
@@ -209,7 +209,7 @@ export const COMMON_FAQ = [
   },
   {
     q: { hi: "डिलीवरी कहाँ तक करते हैं?", en: "Where do you deliver?" },
-    a: { hi: "पूरे उत्तर प्रदेश में। बाहर के लिए कॉल करके पूछ लें।", en: "Across Uttar Pradesh. For other places, call and ask." },
+    a: { hi: "पूरे भारत में — किसी भी राज्य में। मात्रा और जगह बताइए, हम डिलीवरी तय कर देंगे।", en: "Across India — any state. Tell us the quantity and place and we'll arrange delivery." },
   },
 ];
 

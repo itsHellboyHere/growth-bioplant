@@ -1,0 +1,474 @@
+/* =========================================================
+   "भोर का खेत" — aakhri CTA
+   --g (0 → 1) scroll se: aasmaan, suraj, paudhe, text
+   ========================================================= */
+.section {
+  --g: 0;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a100b;
+  color: var(--sand-50);
+}
+
+/* ---------- Aasmaan: raat → subah ---------- */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(180deg, #160d09 0%, #2a1a12 38%, #5a2c1a 62%, #b9532d 80%, #f2a65e 100%);
+}
+
+/* Subah ki roshni — --g ke saath tez */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgba(246, 223, 160, 0.85), transparent 70%),
+    linear-gradient(180deg, transparent 40%, rgba(242, 166, 94, 0.55) 100%);
+  opacity: calc(0.25 + var(--g) * 0.75);
+}
+
+/* ---------- Suraj: ufaq ke neeche se upar ---------- */
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  z-index: -2;
+  width: clamp(220px, 34vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fff3cf 0%, #ffd27a 38%, #f4954a 70%, rgba(244, 149, 74, 0) 72%);
+  filter: blur(0.5px);
+  box-shadow: 0 0 140px 40px rgba(255, 196, 110, 0.35);
+  /* aakhir mein bhi aadha ufaq ke neeche — text ke peeche nahi aata */
+  transform: translate(-50%, calc((1 - var(--g)) * 50% + 38%));
+  opacity: calc(0.4 + var(--g) * 0.6);
+}
+
+/* ---------- Jugnu ---------- */
+.flies {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: calc(1 - var(--g) * 0.6);
+  pointer-events: none;
+}
+
+.fly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff1b8;
+  box-shadow: 0 0 10px 3px rgba(255, 230, 140, 0.55);
+  animation: flicker 4s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(10px, -14px);
+  }
+}
+
+/* ---------- Paudhe ---------- */
+.field {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.plant {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  /* --d se thoda pehle shuru, phir tezi se poora */
+  transform: scaleY(clamp(0, (var(--g) - var(--d)) * 3, 1));
+}
+
+.stem {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.rowBack .stem {
+  stroke: #4a2a1c;
+}
+
+.rowBack .leaf,
+.rowBack .leafTip {
+  fill: #4a2a1c;
+}
+
+.rowMid .stem {
+  stroke: #2e1b12;
+}
+
+.rowMid .leaf,
+.rowMid .leafTip {
+  fill: #2e1b12;
+}
+
+.rowFront .stem {
+  stroke: #160d09;
+}
+
+.rowFront .leaf {
+  fill: #160d09;
+}
+
+/* Aage ki kataar ki nayi pattiyan — taambai chamak */
+.rowFront .leafTip {
+  fill: #b9532d;
+}
+
+.ground {
+  fill: #160d09;
+}
+
+/* ---------- Text ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  justify-self: center;
+  width: min(1080px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 22px);
+  padding: clamp(96px, 14vh, 150px) 20px 0;
+  text-align: center;
+}
+
+/* Har layer --g ke saath neeche se upar */
+.content [data-rise] {
+  opacity: clamp(0, var(--g) * 2.2 - 0.3, 1);
+  transform: translateY(calc((1 - clamp(0, var(--g) * 1.6, 1)) * 40px));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  color: rgba(251, 246, 238, 0.9);
+  background: rgba(251, 246, 238, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6e07f;
+  box-shadow: 0 0 0 4px rgba(182, 224, 127, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(182, 224, 127, 0.05);
+  }
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.title {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.8rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--sand-50);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(22, 13, 9, 0.55);
+}
+
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: linear-gradient(100deg, #fff1c9 0%, #f6c56b 45%, #b6e07f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.line {
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(251, 246, 238, 0.8);
+  text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(22, 13, 9, 0.6);
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wa,
+.call {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease-apple),
+    background 0.3s var(--ease-apple),
+    box-shadow 0.3s var(--ease-apple);
+}
+
+.wa {
+  color: #fff;
+  background: linear-gradient(180deg, #5bb21a, var(--sprout-500));
+  box-shadow:
+    0 14px 30px -8px rgba(71, 150, 10, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Dhadakti roshni */
+.waGlow {
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(124, 205, 60, 0.35);
+  filter: blur(10px);
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.call {
+  color: var(--sand-50);
+  background: rgba(251, 246, 238, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(251, 246, 238, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.call:hover {
+  background: rgba(251, 246, 238, 0.16);
+}
+
+.wa:focus-visible,
+.call:focus-visible {
+  outline: 2px solid #f6dfa0;
+  outline-offset: 4px;
+}
+
+.btnIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* ---------- Info patti ---------- */
+.info {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 0;
+  width: min(880px, 100%);
+  margin: clamp(8px, 2vh, 18px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 22px;
+  background: rgba(22, 13, 9, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.12);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  text-align: left;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.infoItem + .infoItem {
+  border-left: 1px solid rgba(251, 246, 238, 0.1);
+}
+
+.infoIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  fill: none;
+  stroke: #f6c56b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.infoText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.infoLabel {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(251, 246, 238, 0.55);
+}
+
+.infoLabel:lang(hi) {
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+
+.infoValue {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sand-50);
+  text-decoration: none;
+}
+
+a.infoValue:hover,
+.infoLink:hover {
+  color: #f6dfa0;
+}
+
+.infoLink {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #b6e07f;
+  text-decoration: none;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  .content {
+    padding-top: calc(92px + env(safe-area-inset-top, 0px));
+    padding-inline: 16px;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .wa,
+  .call {
+    width: 100%;
+    height: 52px;
+    font-size: 15px;
+  }
+
+  .info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .infoItem:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .infoItem + .infoItem {
+    border-left: 0;
+    border-top: 1px solid rgba(251, 246, 238, 0.1);
+  }
+
+  .infoItem:last-child {
+    border-left: 1px solid rgba(251, 246, 238, 0.1);
+  }
+
+  .infoItem {
+    padding: 12px 14px;
+  }
+
+  .field {
+    height: 30%;
+  }
+}
+
+/* Phone landscape / chhoti oonchai */
+@media (max-height: 560px) {
+  .line {
+    display: none;
+  }
+
+  .content {
+    padding-top: 80px;
+    gap: 10px;
+  }
+
+  .field {
+    height: 34%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly,
+  .dot,
+  .waGlow {
+    animation: none;
+  }
+}

@@ -323,4 +323,30 @@ export const HOME = {
       },
     ],
   },
+
+  // Aakhri CTA — "भोर का खेत": scroll pe suraj uthta hai, yूकेलिप्टस ke paudhe zameen se ugte hain
+  // (idea: 21st.dev "Tideline CTA" — lehar ki jagah paudhon ki kataarein)
+  cta: {
+    eyebrow: { hi: "बुकिंग खुली है · हर मौसम", en: "Bookings open · every season" },
+    lead: { hi: "अगला सीज़न,", en: "Next season," },
+    accent: { hi: "आपका हरा-भरा बाग़।", en: "your green orchard." },
+    line: {
+      hi: "एक कॉल या WhatsApp — किस्म, संख्या और जगह बताइए, बाक़ी हम सँभालेंगे।",
+      en: "One call or WhatsApp — tell us the variety, count and place; we'll handle the rest.",
+    },
+    whatsapp: { hi: "WhatsApp पर बात करें", en: "Chat on WhatsApp" },
+    // WhatsApp khulte hi pehle se likha sandesh
+    waText: {
+      hi: "नमस्ते Growth Bioplant, मुझे पौधों का ऑर्डर देना है।",
+      en: "Hello Growth Bioplant, I'd like to order saplings.",
+    },
+    call: { hi: "कॉल करें", en: "Call" },
+    info: {
+      address: { hi: "पता", en: "Address" },
+      directions: { hi: "रास्ता देखें", en: "Get directions" },
+      phone: { hi: "फ़ोन", en: "Phone" },
+      sale: { hi: "बिक्री", en: "We sell" },
+      saleValue: { hi: "थोक एवं खुदरा", en: "Bulk & retail" },
+    },
+  },
 };

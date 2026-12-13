@@ -13,6 +13,8 @@ export default function Stamp({ text }) {
           </filter>
           <path id="pass-ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0" />
         </defs>
+        {/* Krem kaagaz — filter se bahar, taaki saaf rahe */}
+        <circle cx="80" cy="80" r="76" className={styles.stampPaper} />
         <g filter="url(#pass-ink)">
           <circle cx="80" cy="80" r="74" className={styles.stampRing} strokeWidth="4" />
           <circle cx="80" cy="80" r="44" className={styles.stampRing} strokeWidth="2" />

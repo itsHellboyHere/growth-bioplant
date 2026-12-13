@@ -47,7 +47,7 @@ export const HOME = {
     },
   },
 
-  // 4 featured plants — TODO: client se asli list/varieties confirm karni hai (abhi placeholder)
+  // 4 featured plants — यूकेलिप्टस client ke poster se pakka; baaki TODO: client se confirm
   // Images: public/images/plants/ — ChatGPT se, transparent background
   featured: {
     eyebrow: { hi: "हमारे खास पौधे", en: "Featured plants" },
@@ -60,11 +60,30 @@ export const HOME = {
     // rows: har row mein 2 card — ek default thoda bada (bento), hover pe jo chhuo wo bada
     items: [
       {
+        // Client ki asli pehchaan — "उन्नत क्लोनल यूकेलिप्टस नर्सरी" (unke poster se)
+        slug: "eucalyptus",
+        theme: "sage",
+        size: "wide",
+        image: "/images/plants/eucalyptus.webp",
+        eyebrow: { hi: "हमारी पहचान", en: "Our specialty" },
+        name: { hi: "क्लोनल यूकेलिप्टस", en: "Clonal Eucalyptus" },
+        text: {
+          hi: "P23, 288, 405 और 413 — तेज़ बढ़त और ऊँची पैदावार वाली प्रसिद्ध किस्में।",
+          en: "P23, 288, 405 and 413 — proven clones for fast growth and high yield.",
+        },
+        tags: [
+          { hi: "100% शुद्ध एवं स्वस्थ", en: "100% true & healthy" },
+          { hi: "तीव्र विकास", en: "Fast growth" },
+          { hi: "थोक व खुदरा", en: "Bulk & retail" },
+        ],
+        href: "/plants",
+      },
+      {
         slug: "guava",
         theme: "blush",
-        size: "wide",
+        size: "narrow",
         image: "/images/plants/guava.webp",
-        eyebrow: { hi: "सबसे ज़्यादा माँग", en: "Bestseller" },
+        eyebrow: { hi: "फलदार", en: "Fruit plant" },
         name: { hi: "ताइवान पिंक अमरूद", en: "Taiwan Pink Guava" },
         text: {
           hi: "जल्दी फल देने वाली किस्म — अंदर से गुलाबी, स्वाद में मीठा।",
@@ -77,25 +96,8 @@ export const HOME = {
         href: "/plants",
       },
       {
-        slug: "mango",
-        theme: "butter",
-        size: "narrow",
-        image: "/images/plants/mango.webp",
-        eyebrow: { hi: "कलमी पौधा", en: "Grafted" },
-        name: { hi: "आम्रपाली आम", en: "Amrapali Mango" },
-        text: {
-          hi: "बौनी किस्म, हर साल फल — घने बाग़ के लिए बढ़िया।",
-          en: "A dwarf variety that fruits every year — ideal for dense orchards.",
-        },
-        tags: [
-          { hi: "घनी बागवानी", en: "Dense planting" },
-          { hi: "हर साल फल", en: "Regular bearer" },
-        ],
-        href: "/plants",
-      },
-      {
         slug: "apple-ber",
-        theme: "sage",
+        theme: "butter",
         size: "narrow",
         image: "/images/plants/apple-ber.webp",
         eyebrow: { hi: "जल्दी फल", en: "Quick to fruit" },
@@ -140,7 +142,7 @@ export const HOME = {
     },
     // Bada shabd jiske andar video dikhta hai (client ki tagline: "पौध नर्सरी")
     word: { hi: "पौध", en: "Grow" },
-    caption: { hi: "हमारी नर्सरी · उत्तर प्रदेश", en: "Our nursery · Uttar Pradesh" },
+    caption: { hi: "हमारी नर्सरी · बिजनौर, उत्तर प्रदेश", en: "Our nursery · Bijnor, Uttar Pradesh" },
     sub: { hi: "2016 से, हर पौधा हाथ से तैयार।", en: "Since 2016, every sapling raised by hand." },
     // Aakhri screen — headline + ginte hue numbers + chalti patti (21st.dev: Number Ticker + Marquee)
     end: {
@@ -148,8 +150,8 @@ export const HOME = {
       lead: { hi: "आपका खेत,", en: "Your farm," },
       accent: { hi: "हमारी पौध।", en: "our saplings." },
       line: {
-        hi: "कलमी फलदार और वन पौधे — थोक में, पूरे उत्तर प्रदेश में डिलीवरी।",
-        en: "Grafted fruit and forestry saplings — in bulk, delivered across Uttar Pradesh.",
+        hi: "क्लोनल यूकेलिप्टस, फलदार और वन पौधे — थोक व खुदरा, पूरे उत्तर प्रदेश में डिलीवरी।",
+        en: "Clonal eucalyptus, fruit and forestry saplings — bulk & retail, delivered across Uttar Pradesh.",
       },
       // TODO: client se asli numbers lene hain (abhi placeholder)
       stats: [
@@ -159,14 +161,15 @@ export const HOME = {
       ],
       // Chalti patti — tone = dot ka rang
       varieties: [
+        { hi: "यूकेलिप्टस P23", en: "Eucalyptus P23", tone: "euc" },
+        { hi: "यूकेलिप्टस 288", en: "Eucalyptus 288", tone: "euc" },
+        { hi: "यूकेलिप्टस 405", en: "Eucalyptus 405", tone: "euc" },
+        { hi: "यूकेलिप्टस 413", en: "Eucalyptus 413", tone: "euc" },
         { hi: "ताइवान पिंक अमरूद", en: "Taiwan Pink Guava", tone: "guava" },
-        { hi: "आम", en: "Mango", tone: "mango" },
-        { hi: "सेब-बेर", en: "Apple Ber", tone: "ber" },
-        { hi: "नींबू", en: "Lemon", tone: "lemon" },
-        { hi: "कटहल", en: "Jackfruit", tone: "leaf" },
+        { hi: "थाई एप्पल बेर", en: "Thai Apple Ber", tone: "ber" },
         { hi: "सागौन", en: "Teak", tone: "wood" },
         { hi: "महोगनी", en: "Mahogany", tone: "wood" },
-        { hi: "पपीता", en: "Papaya", tone: "mango" },
+        { hi: "मीलिया डुबिया", en: "Melia dubia", tone: "leaf" },
       ],
     },
     call: { hi: "थोक ऑर्डर के लिए कॉल करें", en: "Call for bulk orders" },
@@ -185,13 +188,13 @@ export const HOME = {
     accent: { hi: "और पौधे आपके खेत तक।", en: "and saplings reach your farm." },
     kind: { hi: "पौध पास · थोक", en: "Sapling Pass · Bulk" },
     photo: {
-      src: "/images/pass/sapling.webp",
-      alt: { hi: "पॉली बैग में ताइवान पिंक अमरूद का पौधा", en: "Taiwan pink guava sapling in a nursery bag" },
+      src: "/images/pass/eucalyptus.webp",
+      alt: { hi: "रूट ट्रेनर में क्लोनल यूकेलिप्टस के पौधे", en: "Clonal eucalyptus saplings in root trainers" },
     },
     from: {
       code: { hi: "GBP", en: "GBP" },
       name: { hi: "Growth Bioplant नर्सरी", en: "Growth Bioplant Nursery" },
-      sub: { hi: "उत्तर प्रदेश", en: "Uttar Pradesh" },
+      sub: { hi: "बिजनौर, उत्तर प्रदेश", en: "Bijnor, Uttar Pradesh" },
     },
     to: {
       code: { hi: "खेत", en: "FARM" },
@@ -203,22 +206,22 @@ export const HOME = {
       {
         label: { hi: "किस्म", en: "Variety" },
         roll: {
-          hi: ["आम दशहरी", "सेब-बेर", "कागज़ी नींबू", "ताइवान पिंक अमरूद"],
-          en: ["Dasheri Mango", "Apple Ber", "Kagzi Lemon", "Taiwan Pink Guava"],
+          hi: ["ताइवान पिंक अमरूद", "यूकेलिप्टस 288", "यूकेलिप्टस 413", "यूकेलिप्टस P23"],
+          en: ["Taiwan Pink Guava", "Eucalyptus 288", "Eucalyptus 413", "Eucalyptus P23"],
         },
       },
       {
         label: { hi: "संख्या", en: "Quantity" },
         roll: {
-          hi: ["500 पौधे", "1,000 पौधे", "5,000 पौधे", "2,000 पौधे"],
-          en: ["500 saplings", "1,000 saplings", "5,000 saplings", "2,000 saplings"],
+          hi: ["500 पौधे", "2,000 पौधे", "25,000 पौधे", "10,000 पौधे"],
+          en: ["500 saplings", "2,000 saplings", "25,000 saplings", "10,000 saplings"],
         },
       },
       {
         label: { hi: "पैकिंग", en: "Packing" },
         roll: {
-          hi: ["ट्रे", "बंडल", "पॉली बैग", "नमी वाली क्रेट"],
-          en: ["Trays", "Bundles", "Poly bags", "Moist crates"],
+          hi: ["बंडल", "पॉली बैग", "क्रेट", "रूट ट्रेनर ट्रे"],
+          en: ["Bundles", "Poly bags", "Crates", "Root-trainer trays"],
         },
       },
       {
@@ -254,7 +257,7 @@ export const HOME = {
       {
         image: "/images/pass/packing.webp",
         title: { hi: "पैकिंग", en: "Packed" },
-        line: { hi: "नमी वाली सुरक्षित क्रेट", en: "Safe, moist crates" },
+        line: { hi: "जड़ें नम, पैकिंग सुरक्षित", en: "Roots moist, packed safe" },
       },
       {
         image: "/images/pass/truck.webp",

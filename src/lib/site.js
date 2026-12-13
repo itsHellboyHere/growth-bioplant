@@ -19,16 +19,17 @@ export const site = {
     whatsappHref: "https://wa.me/919756193808",
     email: "info@growthbioplant.in", // TODO: asli email
     address: {
-      // TODO: asli address
-      hi: "ग्राम व पोस्ट — (पता जल्द), उत्तर प्रदेश",
-      en: "Village & Post — (address coming soon), Uttar Pradesh",
+      // Client ka diya hua pata (PIN code abhi nahi mila)
+      hi: "ग्राम सैदपुर, तहसील चांदपुर, ज़िला बिजनौर, उत्तर प्रदेश",
+      en: "Village Saidpur, Tehsil Chandpur, District Bijnor, Uttar Pradesh",
     },
     hours: {
       // TODO: asli timing
       hi: "सोम–रवि · सुबह 8 से शाम 7 बजे",
       en: "Mon–Sun · 8 AM to 7 PM",
     },
-    mapsHref: "https://maps.google.com", // TODO: asli Google Maps link
+    // TODO: client ka Google Maps pin mile to yahan exact link lagao (abhi search link)
+    mapsHref: "https://www.google.com/maps/search/?api=1&query=Saidpur%2C+Chandpur%2C+Bijnor%2C+Uttar+Pradesh",
   },
 
   social: {

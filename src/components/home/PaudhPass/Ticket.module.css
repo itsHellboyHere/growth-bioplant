@@ -323,9 +323,9 @@
   aspect-ratio: 1;
   opacity: 0;
   visibility: hidden;
-  mix-blend-mode: multiply;
   pointer-events: none;
   will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(42, 26, 18, 0.25));
 }
 
 .stamp svg {
@@ -334,8 +334,13 @@
   overflow: visible;
 }
 
+/* Krem "sticker" — kisi bhi photo/tile pe saaf padhe */
+.stampPaper {
+  fill: rgba(255, 250, 242, 0.92);
+}
+
 .stampRing {
-  fill: rgba(184, 70, 42, 0.06);
+  fill: none;
   stroke: #b8462a;
 }
 
@@ -699,11 +704,6 @@
     top: auto;
     right: 3%;
     bottom: 2px;
-    mix-blend-mode: normal;
-  }
-
-  .stampRing {
-    fill: rgba(255, 250, 242, 0.92);
   }
 }
 

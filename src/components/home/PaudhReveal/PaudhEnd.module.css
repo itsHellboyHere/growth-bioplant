@@ -257,6 +257,11 @@
   background: #c4552f;
 }
 
+/* Clonal yूकेलिप्टस — nayi pattiyon ka taambai-laal */
+.euc {
+  background: linear-gradient(135deg, #d0683f 0%, #8fbf5a 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .track {
     animation: none;

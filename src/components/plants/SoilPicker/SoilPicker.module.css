@@ -1,0 +1,130 @@
+/* Zameen se clone — 4 card, upar zameen, neeche clone number */
+.soil {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vh, 40px) clamp(16px, 5vw, 56px) clamp(40px, 6vh, 64px);
+}
+
+.head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.7rem, 1.1rem + 1.8vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--soil-900);
+}
+
+.sub {
+  max-width: 60ch;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--soil-700);
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 22px;
+  color: var(--soil-900);
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-apple);
+}
+
+/* Zameen ke hisaab se rang — upjaau se usar tak */
+.pick[data-i="0"] .link {
+  background: linear-gradient(160deg, #eef5df, #d6e7b8);
+}
+
+.pick[data-i="1"] .link {
+  background: linear-gradient(160deg, #f7f1e1, #e9dcbc);
+}
+
+.pick[data-i="2"] .link {
+  background: linear-gradient(160deg, #f3e7da, #dfc6ab);
+}
+
+.pick[data-i="3"] .link {
+  background: linear-gradient(160deg, #f5efe9, #e2d6ca);
+}
+
+.link:hover {
+  transform: translateY(-4px);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+.landRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--soil-700);
+}
+
+.land {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.arrow {
+  font-size: 16px;
+  color: var(--soil-500);
+}
+
+.code {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--sprout-700);
+}
+
+.why {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--soil-700);
+}
+
+@media (max-width: 860px) {
+  .picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .link {
+    padding: 16px;
+  }
+
+  .code {
+    font-size: 38px;
+  }
+}

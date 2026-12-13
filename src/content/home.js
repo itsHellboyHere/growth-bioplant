@@ -175,4 +175,92 @@ export const HOME = {
       en: "Drone flight over the nursery — long rows of saplings under shade nets",
     },
   },
+
+  // "पौध पास" — thok order ka boarding pass. Scroll pe ticket banti hai:
+  // raasta → details (split-flap board) → mohar → stub fatta hai → WhatsApp/call
+  // Images: public/images/pass/ (Muse se)
+  pass: {
+    eyebrow: { hi: "थोक ऑर्डर कैसे होता है", en: "How a bulk order works" },
+    lead: { hi: "एक कॉल,", en: "One call," },
+    accent: { hi: "और पौधे आपके खेत तक।", en: "and saplings reach your farm." },
+    kind: { hi: "पौध पास · थोक", en: "Sapling Pass · Bulk" },
+    photo: {
+      src: "/images/pass/sapling.webp",
+      alt: { hi: "पॉली बैग में ताइवान पिंक अमरूद का पौधा", en: "Taiwan pink guava sapling in a nursery bag" },
+    },
+    from: {
+      code: { hi: "GBP", en: "GBP" },
+      name: { hi: "Growth Bioplant नर्सरी", en: "Growth Bioplant Nursery" },
+      sub: { hi: "उत्तर प्रदेश", en: "Uttar Pradesh" },
+    },
+    to: {
+      code: { hi: "खेत", en: "FARM" },
+      name: { hi: "आपका खेत", en: "Your farm" },
+      sub: { hi: "पूरे UP में", en: "Anywhere in UP" },
+    },
+    // Split-flap: pehle decoys palatte hain, aakhri value pe rukta hai
+    fields: [
+      {
+        label: { hi: "किस्म", en: "Variety" },
+        roll: {
+          hi: ["आम दशहरी", "सेब-बेर", "कागज़ी नींबू", "ताइवान पिंक अमरूद"],
+          en: ["Dasheri Mango", "Apple Ber", "Kagzi Lemon", "Taiwan Pink Guava"],
+        },
+      },
+      {
+        label: { hi: "संख्या", en: "Quantity" },
+        roll: {
+          hi: ["500 पौधे", "1,000 पौधे", "5,000 पौधे", "2,000 पौधे"],
+          en: ["500 saplings", "1,000 saplings", "5,000 saplings", "2,000 saplings"],
+        },
+      },
+      {
+        label: { hi: "पैकिंग", en: "Packing" },
+        roll: {
+          hi: ["ट्रे", "बंडल", "पॉली बैग", "नमी वाली क्रेट"],
+          en: ["Trays", "Bundles", "Poly bags", "Moist crates"],
+        },
+      },
+      {
+        label: { hi: "पहुँच", en: "Arrives" },
+        roll: {
+          hi: ["10 दिन", "7 दिन", "2 दिन", "3–5 दिन"],
+          en: ["10 days", "7 days", "2 days", "3–5 days"],
+        },
+      },
+    ],
+    stamp: { hi: "बुक्ड", en: "BOOKED" },
+    stub: {
+      passNo: { hi: "पास नं.", en: "Pass no." },
+      number: "GB-2612-0412",
+      gate: { hi: "गेट", en: "Gate" },
+      gateValue: { hi: "WhatsApp", en: "WhatsApp" },
+      note: { hi: "बुकिंग हर मौसम खुली", en: "Booking open all seasons" },
+      whatsapp: { hi: "WhatsApp पर बुक करें", en: "Book on WhatsApp" },
+      call: { hi: "कॉल करें", en: "Call now" },
+    },
+    // Station rail — train ke station jaise, scroll ke saath roshan
+    stations: [
+      {
+        image: "/images/pass/call.webp",
+        title: { hi: "कॉल / WhatsApp", en: "Call / WhatsApp" },
+        line: { hi: "किस्म, संख्या, जगह बताइए", en: "Tell us variety, count, place" },
+      },
+      {
+        image: "/images/pass/sorting.webp",
+        title: { hi: "छँटाई", en: "Hand-picked" },
+        line: { hi: "सिर्फ़ स्वस्थ, कलमी पौधे", en: "Only healthy grafted plants" },
+      },
+      {
+        image: "/images/pass/packing.webp",
+        title: { hi: "पैकिंग", en: "Packed" },
+        line: { hi: "नमी वाली सुरक्षित क्रेट", en: "Safe, moist crates" },
+      },
+      {
+        image: "/images/pass/truck.webp",
+        title: { hi: "डिलीवरी", en: "Delivered" },
+        line: { hi: "ट्रक से सीधे खेत तक", en: "By truck, to your field" },
+      },
+    ],
+  },
 };

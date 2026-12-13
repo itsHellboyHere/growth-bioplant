@@ -1,0 +1,394 @@
+/* =========================================================
+   "किसानों की बात" — chipka stage, baayein heading, daayein cards ki gaddi
+   ========================================================= */
+.track {
+  position: relative;
+  height: calc(var(--count, 4) * 70vh + 100vh);
+  height: calc(var(--count, 4) * 70svh + 100svh);
+  background: var(--sand-100);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: 96px clamp(20px, 6vw, 96px) 40px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Halka mitti ka gol nishaan — peeche sajawat */
+.stage::before {
+  content: "";
+  position: absolute;
+  right: -12vw;
+  top: 50%;
+  z-index: -1;
+  width: 60vw;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 85, 47, 0.09), transparent 65%);
+  pointer-events: none;
+}
+
+/* ---------- Heading ---------- */
+.head {
+  display: grid;
+  justify-items: start;
+  gap: clamp(14px, 2.4vh, 22px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  color: var(--soil-700);
+  background: rgba(42, 26, 18, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(42, 26, 18, 0.1);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--terracotta-500);
+  box-shadow: 0 0 0 4px rgba(196, 85, 47, 0.15);
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.title {
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.2rem, 1.2rem + 3.2vw, 4.4rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+  text-wrap: balance;
+}
+
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: var(--grad-soil-sprout);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.count {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 600;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soil-900);
+}
+
+.countTotal {
+  color: var(--soil-500);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(42, 26, 18, 0.18);
+  transition:
+    width 0.45s var(--ease-apple),
+    background 0.45s var(--ease-apple);
+}
+
+.pip[data-on] {
+  width: 26px;
+  background: var(--terracotta-500);
+}
+
+/* ---------- Gaddi ---------- */
+.deck {
+  position: relative;
+  display: grid;
+  height: min(440px, 62svh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 28px;
+  background: #fffaf2;
+  box-shadow:
+    0 30px 60px -20px rgba(42, 26, 18, 0.25),
+    0 2px 6px rgba(42, 26, 18, 0.06),
+    inset 0 0 0 1px rgba(42, 26, 18, 0.06);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+/* Har card ka halka alag rang */
+.card[data-tone="1"] {
+  background: #fdf3e4;
+}
+
+.card[data-tone="2"] {
+  background: #fbefe9;
+}
+
+.card[data-tone="3"] {
+  background: #f1f4e6;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.variety,
+.sample {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.variety {
+  color: var(--sand-50);
+  background: var(--soil-900);
+}
+
+/* Namoona — saaf dikhe ki ye asli review nahi */
+.sample {
+  color: var(--terracotta-700);
+  background: rgba(196, 85, 47, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(196, 85, 47, 0.35);
+}
+
+.quoteMark {
+  font-family: var(--font-fraunces), serif;
+  font-size: 88px;
+  line-height: 0.6;
+  height: 40px;
+  color: var(--terracotta-500);
+  opacity: 0.85;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.9rem);
+  line-height: 1.35;
+  color: var(--soil-900);
+  text-wrap: pretty;
+  overflow: hidden;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(42, 26, 18, 0.2);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--grad-soil-sprout);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--soil-900);
+}
+
+.place {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--soil-500);
+}
+
+.planted {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+.plantedNum {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--sprout-700);
+}
+
+.plantedLabel {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--soil-500);
+}
+
+/* ---------- Phone (khada): heading upar, gaddi neeche ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: clamp(20px, 3vh, 32px);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 16px 28px;
+  }
+
+  .title {
+    max-width: none;
+    font-size: clamp(1.7rem, 1rem + 4vw, 2.6rem);
+  }
+
+  .deck {
+    height: min(420px, 100%);
+    align-self: center;
+  }
+
+  .card {
+    border-radius: 24px;
+  }
+
+  .quote {
+    font-size: clamp(1.1rem, 0.8rem + 1.8vw, 1.5rem);
+  }
+}
+
+@media (max-height: 640px) {
+  .eyebrow {
+    display: none;
+  }
+
+  .quoteMark {
+    height: 26px;
+    font-size: 64px;
+  }
+}
+
+/* Phone landscape */
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .stage {
+    padding: 76px 28px 16px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .deck {
+    height: calc(100svh - 100px);
+  }
+
+  .card {
+    padding: 16px 20px;
+    gap: 6px;
+  }
+
+  .quoteMark {
+    display: none;
+  }
+
+  .quote {
+    font-size: 1.05rem;
+  }
+}
+
+/* Reduce motion: gaddi nahi, seedhi list */
+.track[data-static] {
+  height: auto;
+}
+
+.track[data-static] .stage {
+  position: relative;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.track[data-static] .deck {
+  height: auto;
+  gap: 16px;
+}
+
+.track[data-static] .card {
+  grid-area: auto;
+}
+
+.track[data-static] .counter {
+  display: none;
+}

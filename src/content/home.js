@@ -266,4 +266,61 @@ export const HOME = {
       },
     ],
   },
+
+  // "किसानों की बात" — scroll pe cards ki gaddi (deck), upar wala card ud jaata hai.
+  // ⚠️ Abhi sab NAMOONA (template) hain — asli review milne pe text badlo aur sample: false karo.
+  //    Nakli naam/baatein asli review ki tarah mat chhapna.
+  voices: {
+    eyebrow: { hi: "किसानों की बात", en: "From our farmers" },
+    lead: { hi: "जिन्होंने लगाया,", en: "Planted by them," },
+    accent: { hi: "उन्हीं की ज़ुबानी।", en: "in their own words." },
+    sampleLabel: { hi: "नमूना", en: "Sample" },
+    plantedLabel: { hi: "पौधे लगाए", en: "Saplings planted" },
+    items: [
+      {
+        sample: true,
+        variety: { hi: "यूकेलिप्टस P23", en: "Eucalyptus P23" },
+        quote: {
+          hi: "[किसान की असली बात — P23 कब लगाया, बढ़त कैसी रही, कटाई पर क्या मिला]",
+          en: "[Farmer's real words — when they planted P23, how it grew, what the harvest gave]",
+        },
+        name: { hi: "[किसान का नाम]", en: "[Farmer's name]" },
+        place: { hi: "[गाँव, ज़िला]", en: "[Village, District]" },
+        planted: "—",
+      },
+      {
+        sample: true,
+        variety: { hi: "यूकेलिप्टस 413", en: "Eucalyptus 413" },
+        quote: {
+          hi: "[असली बात — थोक ऑर्डर, पौधों की सेहत और डिलीवरी का अनुभव]",
+          en: "[Real words — the bulk order, sapling health and delivery experience]",
+        },
+        name: { hi: "[किसान का नाम]", en: "[Farmer's name]" },
+        place: { hi: "[गाँव, ज़िला]", en: "[Village, District]" },
+        planted: "—",
+      },
+      {
+        sample: true,
+        variety: { hi: "ताइवान पिंक अमरूद", en: "Taiwan Pink Guava" },
+        quote: {
+          hi: "[असली बात — पहला फल कब आया और बाज़ार में भाव कैसा मिला]",
+          en: "[Real words — when the first fruit came and the market price it fetched]",
+        },
+        name: { hi: "[किसान का नाम]", en: "[Farmer's name]" },
+        place: { hi: "[गाँव, ज़िला]", en: "[Village, District]" },
+        planted: "—",
+      },
+      {
+        sample: true,
+        variety: { hi: "सागौन / महोगनी", en: "Teak / Mahogany" },
+        quote: {
+          hi: "[असली बात — खेत की मेड़ पर वन पौधे लगाने का अनुभव]",
+          en: "[Real words — growing timber saplings along the field border]",
+        },
+        name: { hi: "[किसान का नाम]", en: "[Farmer's name]" },
+        place: { hi: "[गाँव, ज़िला]", en: "[Village, District]" },
+        planted: "—",
+      },
+    ],
+  },
 };

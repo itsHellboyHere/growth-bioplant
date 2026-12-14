@@ -32,6 +32,13 @@ export function proxy(request) {
 }
 
 export const config = {
-  // _next, api aur files (.png, .ico, .xml...) ko chhod ke sab
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  matcher: [
+    // _next, api aur files (.png, .ico, .xml...) ko chhod ke sab
+    "/((?!_next|api|.*\\..*).*)",
+    // Browser khud /apple-touch-icon.png, /sw.js jaise URL maangta hai. Ye proxy ke bina
+    // seedhe [lang] mein jaate (lang = "sw.js") aur layout ka notFound() Next ka
+    // instant-check tod deta. Isliye top-level dot-URL bhi /hi/... pe bhejo → normal 404.
+    // Next ki apni files (favicon, icon, robots, sitemap...) ko chhod do.
+    "/:file((?!favicon\\.ico$|icon\\.png$|apple-icon\\.png$|opengraph-image\\.png$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$)[^/]+\\.[^/]+)",
+  ],
 };

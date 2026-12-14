@@ -30,7 +30,7 @@ export default function GrowShowcase({ lang, t }) {
       {t.chapters.map((c, i) => (
         <ChapterLayer
           key={c.id}
-          range={chapterLayer(CHAPTERS[i], i === t.chapters.length - 1)}
+          range={chapterLayer(CHAPTERS[i])}
           num={String(i + 1).padStart(2, "0")}
           name={t_(c.name)}
           lead={t_(c.lead)}

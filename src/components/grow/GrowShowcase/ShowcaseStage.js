@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { POSES, WORDS, bgStops } from "./timing";
+import { POSES, WORDS, EXIT, bgStops } from "./timing";
 import styles from "./GrowShowcase.module.css";
 
 /* =========================================================
@@ -97,7 +97,9 @@ export default function ShowcaseStage({ model, chapterBgs, chapterRanges, fallba
       const p = progress;
       stage.style.setProperty("--bg", sampleColor(stops, p));
       stage.style.setProperty("--p", p.toFixed(4));
-      stage.dataset.dark = String(p < 0.085);
+      // Aakhir mein gamla + pill fade (CSS --out padhta hai)
+      stage.style.setProperty("--out", clamp01((p - EXIT[0]) / (EXIT[1] - EXIT[0])).toFixed(3));
+      stage.dataset.dark = String(p < 0.075);
       for (const l of layers) setLayer(l.el, l.r, p);
 
       // Shabd ek-ek karke: 0.18 → 1 opacity
@@ -109,7 +111,7 @@ export default function ShowcaseStage({ model, chapterBgs, chapterRanges, fallba
       // Kaunsa chapter (hero/kahani = -1)
       let step = -1;
       chapterRanges.forEach(([a, b], i) => {
-        if (p >= a - 0.01 && p < b) step = i;
+        if (p >= a - 0.01 && p < b + 0.02) step = i;
       });
       if (step !== activeStep) {
         activeStep = step;

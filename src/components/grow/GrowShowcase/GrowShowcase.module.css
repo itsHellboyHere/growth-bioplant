@@ -5,6 +5,15 @@
 .track {
   position: relative;
   height: 900svh;
+  /* Aakhri khaali hissa: agla section (salah box) is par chadh kar aata hai */
+  margin-bottom: -70svh;
+}
+
+/* Showcase ke baad wala sab kuch — stage ke upar */
+.after {
+  position: relative;
+  z-index: 2;
+  padding-top: 10svh;
 }
 
 .stage {
@@ -33,7 +42,7 @@
 }
 
 .stage[data-ready="true"] .canvas {
-  opacity: 1;
+  opacity: calc(1 - var(--out, 0));
 }
 
 .fallback {
@@ -328,6 +337,7 @@
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 10px 30px rgba(42, 26, 18, 0.18);
+  opacity: calc(1 - var(--out, 0));
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;

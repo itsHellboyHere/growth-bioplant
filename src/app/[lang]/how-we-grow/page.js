@@ -3,6 +3,7 @@ import { pageMetadata } from "@/i18n/seo";
 import { GROW } from "@/content/grow";
 import GrowShowcase from "@/components/grow/GrowShowcase/GrowShowcase";
 import Credit from "@/components/grow/GrowShowcase/Credit";
+import ShowcaseAfter from "@/components/grow/GrowShowcase/ShowcaseAfter";
 import HelpCta from "@/components/plants/HelpCta/HelpCta";
 
 export async function generateMetadata({ params }) {
@@ -16,8 +17,10 @@ export default async function Page({ params }) {
   return (
     <main>
       <GrowShowcase lang={lang} t={GROW} />
-      <HelpCta lang={lang} t={GROW.help} />
-      <Credit text={tr(GROW.credit, lang)} href={GROW.credit.href} license={GROW.credit.license} />
+      <ShowcaseAfter>
+        <HelpCta lang={lang} t={GROW.help} />
+        <Credit text={tr(GROW.credit, lang)} href={GROW.credit.href} license={GROW.credit.license} />
+      </ShowcaseAfter>
     </main>
   );
 }

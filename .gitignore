@@ -44,3 +44,5 @@ next-env.d.ts
 media-src/grow-3d/frames/
 media-src/grow-3d/test/
 media-src/grow-3d/preview/
+# Monstera .blend (12 MB) — media-src/monstera/retheme.py se dobara banta hai
+media-src/monstera/*.blend

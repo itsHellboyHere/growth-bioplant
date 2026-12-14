@@ -1,0 +1,160 @@
+/* Contact hero — baayein bada heading, daayein owner card */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(116px, 15vh, 150px) clamp(16px, 5vw, 56px) clamp(36px, 6vh, 64px);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--soil-500);
+}
+
+.crumbs a {
+  color: var(--soil-700);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--terracotta-500);
+}
+
+.crumbs [aria-current] {
+  font-weight: 600;
+  color: var(--soil-900);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--soil-700);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--terracotta-500);
+  box-shadow: 0 0 0 4px rgba(196, 85, 47, 0.15);
+}
+
+/* Pill ke andar text optically beech mein */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.title {
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.4rem, 1.3rem + 3.6vw, 4.4rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+  text-wrap: balance;
+}
+
+/* Gradient text — Hindi maatra na kate */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: var(--grad-soil-sprout);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+  /* Apni line pe — "बताइए क्या चाहिए —" upar, "पौधे हम पहुँचाएँगे" neeche */
+  display: inline-block;
+}
+
+
+.text {
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--soil-700);
+  text-wrap: pretty;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 16px 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(42, 26, 18, 0.06), 0 8px 20px rgba(42, 26, 18, 0.06);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soil-900);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sprout-100);
+  color: var(--sprout-700);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Owner card ko poori jagah mile — tablet/chhote laptop pe ek column */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero > aside {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: calc(104px + env(safe-area-inset-top, 0px));
+  }
+}

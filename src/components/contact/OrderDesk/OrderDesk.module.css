@@ -1,0 +1,554 @@
+/* =========================================================
+   ऑर्डर डेस्क — baayein mitti ka panel + live parchi, daayein form
+   ========================================================= */
+.desk {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(12px, 4vw, 56px) clamp(56px, 9vh, 96px);
+  scroll-margin-top: 90px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 36px;
+  overflow: clip;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(42, 26, 18, 0.06), 0 30px 80px rgba(42, 26, 18, 0.12);
+}
+
+/* Pill/chip/button ke andar text optically beech mein */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* ---------- Baayein: mitti ka panel + parchi ---------- */
+.slipStage {
+  position: relative;
+  padding: clamp(28px, 4vw, 48px);
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgba(246, 197, 107, 0.22), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(71, 150, 10, 0.25), transparent 60%),
+    linear-gradient(160deg, #3a2519 0%, #2a1a12 60%, #23160f 100%);
+}
+
+.slip {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 18px;
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  background: #fbf6ee;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  rotate: -1.2deg;
+}
+
+.slipHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slipBrand {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.45rem;
+  line-height: var(--display-leading);
+  color: var(--soil-900);
+}
+
+.slipLogo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sprout-500);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #fff;
+}
+
+.slipRoute {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soil-700);
+}
+
+.slipLine {
+  position: relative;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--soil-500) 0 6px, transparent 6px 11px);
+  opacity: 0.7;
+}
+
+.slipSprout {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--sprout-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20v-6m0 0c0-3.6 2.6-6.3 6.3-6.3 0 3.6-2.7 6.3-6.3 6.3Zm0 .8c0-3-2.2-5.4-5.4-5.4 0 3 2.4 5.4 5.4 5.4Z' fill='none' stroke='%232f6a05' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.slipRows {
+  display: grid;
+  gap: 0;
+}
+
+.slipRow {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(42, 26, 18, 0.16);
+  font-family: var(--font-body);
+}
+
+.slipRow dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--soil-500);
+}
+
+.slipRow dd {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: rgba(42, 26, 18, 0.25);
+}
+
+.slipRow[data-filled="true"] dd {
+  color: var(--soil-900);
+  animation: ink 0.45s var(--ease-apple);
+}
+
+@keyframes ink {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    filter: blur(3px);
+  }
+}
+
+/* Parchi ka fatne wala hissa — do taraf chhed + dashed line */
+.slipTear {
+  position: relative;
+  height: 2px;
+  margin: 2px -22px;
+  background: repeating-linear-gradient(90deg, rgba(42, 26, 18, 0.25) 0 8px, transparent 8px 14px);
+}
+
+.slipTear::before,
+.slipTear::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #2c1b13;
+}
+
+.slipTear::before {
+  left: -11px;
+}
+
+.slipTear::after {
+  right: -11px;
+}
+
+.slipFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.barcode {
+  width: 120px;
+  height: 38px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--soil-900) 0 2px,
+    transparent 2px 4px,
+    var(--soil-900) 4px 5px,
+    transparent 5px 8px,
+    var(--soil-900) 8px 11px,
+    transparent 11px 12px
+  );
+  opacity: 0.85;
+}
+
+.stamp {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  padding: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--terracotta-500);
+  box-shadow: inset 0 0 0 4px #fbf6ee, inset 0 0 0 5px var(--terracotta-500);
+  rotate: -14deg;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--terracotta-500);
+}
+
+.stamp:lang(hi) {
+  font-size: 12.5px;
+  text-transform: none;
+}
+
+.slipFootText {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soil-500);
+}
+
+/* ---------- Daayein: form ---------- */
+.form {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.formHead {
+  display: grid;
+  gap: 6px;
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.5rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+}
+
+.formSub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--soil-500);
+}
+
+.group {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--soil-900);
+}
+
+.hint {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--soil-500);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(42, 26, 18, 0.14);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--soil-700);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, scale 0.2s var(--ease-apple);
+}
+
+.chip:hover {
+  border-color: rgba(42, 26, 18, 0.32);
+}
+
+.chip:active {
+  scale: 0.97;
+}
+
+.chip[data-on="true"] {
+  border-color: var(--soil-900);
+  background: var(--soil-900);
+  color: var(--sand-50);
+}
+
+.chipInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(.chipInput:focus-visible) {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 2px;
+}
+
+.chipTick {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 26, 18, 0.25);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chip[data-on="true"] .chipTick {
+  border-color: var(--sprout-500);
+  background: var(--sprout-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5 10 16.5 18 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soil-900);
+}
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(42, 26, 18, 0.14);
+  background: var(--sand-50);
+  font-family: var(--font-body);
+  font-size: 16px; /* 16px — iPhone zoom na kare */
+  color: var(--soil-900);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--soil-500);
+  opacity: 0.75;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--terracotta-500);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(196, 85, 47, 0.12);
+}
+
+.input[aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  translate: 0 -70%;
+  rotate: 45deg;
+  border-right: 2px solid var(--soil-700);
+  border-bottom: 2px solid var(--soil-700);
+  pointer-events: none;
+}
+
+.selectWrap .input {
+  padding-right: 40px;
+}
+
+.textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 14px 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.error {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #b23a2a;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sprout-500);
+  box-shadow: 0 12px 26px rgba(71, 150, 10, 0.3);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, translate 0.2s var(--ease-apple), box-shadow 0.2s ease;
+}
+
+.send:hover {
+  background: var(--sprout-700);
+  translate: 0 -1px;
+  box-shadow: 0 16px 32px rgba(71, 150, 10, 0.34);
+}
+
+.send:active {
+  translate: 0 1px;
+}
+
+.send:focus-visible,
+.callLink:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 21px;
+  height: 21px;
+}
+
+.iconSm {
+  width: 16px;
+  height: 16px;
+}
+
+.callLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--soil-700);
+  text-decoration: none;
+}
+
+.callLink:hover {
+  color: var(--terracotta-500);
+}
+
+.privacy {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soil-500);
+}
+
+/* ---------- Tablet / mobile: form upar, parchi neeche ---------- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 28px;
+  }
+
+  .slipStage {
+    order: 2;
+    padding: 28px 22px 32px;
+  }
+
+  .slip {
+    position: static;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .row2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chip {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .send {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slipRow[data-filled="true"] dd {
+    animation: none;
+  }
+}

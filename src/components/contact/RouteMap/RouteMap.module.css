@@ -1,0 +1,257 @@
+/* Raaste ki drawing — baayein text, daayein naksha-card */
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 56px) clamp(56px, 9vh, 96px);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-500);
+}
+
+.eyebrow:lang(hi) {
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+}
+
+.text {
+  max-width: 40ch;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--soil-700);
+}
+
+.address {
+  padding: 14px 16px;
+  border-left: 3px solid var(--sprout-500);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--soil-900);
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--soil-900);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sand-50);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.call:hover {
+  background: var(--terracotta-600);
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Naksha ---------- */
+.map {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 600 / 380;
+  border-radius: 30px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 30% 20%, rgba(246, 223, 160, 0.6), transparent 70%),
+    linear-gradient(170deg, #f4ead9 0%, #eadfc8 100%);
+  box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px rgba(42, 26, 18, 0.1);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.river {
+  fill: none;
+  stroke: rgba(120, 170, 200, 0.45);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.roadBase {
+  fill: none;
+  stroke: rgba(42, 26, 18, 0.12);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.road {
+  fill: none;
+  stroke: var(--terracotta-500);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s var(--ease-apple) 0.2s;
+}
+
+.map[data-drawn="true"] .road {
+  stroke-dashoffset: 0;
+}
+
+.stop {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  translate: -50% -50%;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--soil-900);
+  scale: 0;
+  transition: scale 0.5s var(--ease-apple) var(--d);
+}
+
+.stop[data-last="true"] .dot {
+  border-color: var(--sprout-500);
+  box-shadow: 0 0 0 6px rgba(71, 150, 10, 0.18);
+}
+
+.stopLabel {
+  position: absolute;
+  top: 22px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(42, 26, 18, 0.1);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--soil-900);
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.4s ease var(--d), translate 0.5s var(--ease-apple) var(--d);
+}
+
+.pin {
+  position: absolute;
+  bottom: 26px;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--sprout-500);
+  box-shadow: 0 10px 24px rgba(71, 150, 10, 0.35);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  translate: 0 -14px;
+  transition: opacity 0.4s ease calc(var(--d) + 0.25s), translate 0.6s var(--ease-apple) calc(var(--d) + 0.25s);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: var(--sprout-500);
+  z-index: -1;
+}
+
+.map[data-drawn="true"] .dot {
+  scale: 1;
+}
+
+.map[data-drawn="true"] .stopLabel,
+.map[data-drawn="true"] .pin {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.note {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--soil-500);
+}
+
+@media (max-width: 860px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stopLabel {
+    font-size: 11.5px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road,
+  .dot,
+  .stopLabel,
+  .pin {
+    transition: none;
+  }
+}

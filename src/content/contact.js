@@ -102,7 +102,7 @@ export const CONTACT = {
   },
 
   delivery: {
-    image: "/images/footer/nursery-loading.webp",
+    image: "/images/contact/nursery-loading.webp",
     imageAlt: {
       hi: "नर्सरी में ट्रैक्टर-ट्रॉली में पौधे लादे जा रहे हैं",
       en: "Saplings being loaded onto a tractor trolley at the nursery",

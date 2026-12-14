@@ -39,8 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Blender render ke bade PNG frames — dobara banane ke liye media-src/grow-3d/grow.py chalao
-media-src/grow-3d/frames/
-media-src/grow-3d/test/
-media-src/grow-3d/preview/

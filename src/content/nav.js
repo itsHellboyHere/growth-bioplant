@@ -2,6 +2,7 @@
 export const NAV_ITEMS = [
   { href: "/", label: { hi: "होम", en: "Home" } },
   { href: "/plants", label: { hi: "पौधे", en: "Plants" } },
+  { href: "/how-we-grow", label: { hi: "कैसे उगाते हैं", en: "How we grow" } },
   { href: "/about", label: { hi: "हमारे बारे में", en: "About" } },
   { href: "/gallery", label: { hi: "गैलरी", en: "Gallery" } },
   { href: "/contact", label: { hi: "संपर्क", en: "Contact" } },

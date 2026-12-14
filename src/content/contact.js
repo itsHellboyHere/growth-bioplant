@@ -1,4 +1,4 @@
-// Contact page — "ऑर्डर डेस्क". Saara text { hi, en }.
+// Contact page — badi photo + glass cards + order form (asli paudhon ka dropdown) → WhatsApp
 // TODO (client se lena hai): owner ka naam, photo, unki apni baat; nursery ka asli samay (site.js → hours)
 
 export const CONTACT = {
@@ -10,63 +10,45 @@ export const CONTACT = {
     },
   },
 
-  crumbs: { home: { hi: "होम", en: "Home" }, page: { hi: "संपर्क", en: "Contact" } },
-
+  // Baayein: nursery ki photo pe
   hero: {
-    eyebrow: { hi: "ऑर्डर डेस्क", en: "Order desk" },
-    lead: { hi: "बताइए क्या चाहिए —", en: "Tell us what you need —" },
-    accent: { hi: "पौधे हम पहुँचाएँगे", en: "we'll bring the plants" },
+    image: "/images/home/nursery-rows.webp",
+    imageAlt: {
+      hi: "Growth Bioplant नर्सरी में हरे पौधों की लंबी कतारें, शाम की धूप में",
+      en: "Long rows of green saplings at the Growth Bioplant nursery in evening light",
+    },
+    eyebrow: { hi: "संपर्क · ऑर्डर", en: "Contact · Orders" },
+    lead: { hi: "चलिए, आपके खेत", en: "Let's talk about" },
+    accent: { hi: "की बात करें", en: "your field" },
     text: {
-      hi: "नीचे पर्ची भरिए और WhatsApp पर भेज दीजिए — या सीधे कॉल कीजिए। रेट, सही क्लोन और डिलीवरी हम बता देंगे।",
-      en: "Fill the slip below and send it on WhatsApp — or just call. We'll share the rate, the right clone and delivery.",
+      hi: "पौधा चुनिए, संख्या बताइए — पर्ची सीधे WhatsApp पर पहुँच जाएगी। रेट और डिलीवरी हम बता देंगे।",
+      en: "Pick a plant, tell us how many — the slip lands straight on WhatsApp. We'll share the rate and delivery.",
     },
-    pills: [
-      { hi: "पूरे भारत में डिलीवरी", en: "Delivery across India" },
-      { hi: "थोक एवं खुदरा", en: "Bulk & retail" },
-    ],
+    cards: {
+      call: { hi: "कॉल करें", en: "Call" },
+      callSub: { hi: "सीधे नर्सरी से बात", en: "Talk to the nursery" },
+      wa: { hi: "WhatsApp", en: "WhatsApp" },
+      waSub: { hi: "फ़ोटो और रेट मँगाइए", en: "Ask for photos & rates" },
+      visit: { hi: "नर्सरी", en: "Nursery" },
+    },
   },
 
-  owner: {
-    // placeholder: true → card pe "नमूना" tag dikhta hai. Asli naam/photo/baat aate hi false karo.
-    placeholder: true,
-    photo: null, // e.g. "/images/owner.webp"
-    initials: "GB",
-    kicker: { hi: "मालिक से मिलिए", en: "Meet the owner" },
-    name: { hi: "मालिक का नाम", en: "Owner's name" },
-    role: { hi: "संस्थापक, Growth Bioplant", en: "Founder, Growth Bioplant" },
-    note: {
-      hi: "यहाँ मालिक की अपनी एक-दो लाइन आएँगी — नर्सरी और पौधों के बारे में।",
-      en: "The owner's own one or two lines about the nursery and its plants go here.",
-    },
-    since: { hi: "{y} से नर्सरी", en: "Nursery since {y}" },
-    call: { hi: "सीधे बात करें", en: "Talk directly" },
-    sample: { hi: "नमूना", en: "Sample" },
-  },
-
-  desk: {
-    title: { hi: "ऑर्डर पर्ची भरिए", en: "Fill your order slip" },
-    sub: {
-      hi: "जो पता हो वो चुनिए — बाकी हम फ़ोन पर पूछ लेंगे।",
-      en: "Pick what you know — we'll ask the rest on the phone.",
-    },
-    plantLabel: { hi: "कौन-सा पौधा?", en: "Which plant?" },
-    plantHint: { hi: "एक से ज़्यादा चुन सकते हैं", en: "Pick one or more" },
-    plants: [
-      { id: "p23", label: { hi: "यूकेलिप्टस P23", en: "Eucalyptus P23" } },
-      { id: "288", label: { hi: "यूकेलिप्टस 288", en: "Eucalyptus 288" } },
-      { id: "405", label: { hi: "यूकेलिप्टस 405", en: "Eucalyptus 405" } },
-      { id: "413", label: { hi: "यूकेलिप्टस 413", en: "Eucalyptus 413" } },
-      { id: "fruit", label: { hi: "फल के पौधे", en: "Fruit plants" } },
-      { id: "forest", label: { hi: "वानिकी पौधे", en: "Forestry plants" } },
-    ],
-    qtyLabel: { hi: "कितने पौधे?", en: "How many?" },
-    qty: [
-      { id: "s", label: { hi: "100 तक", en: "Up to 100" } },
-      { id: "m", label: { hi: "100–1,000", en: "100–1,000" } },
-      { id: "l", label: { hi: "1,000–10,000", en: "1,000–10,000" } },
-      { id: "xl", label: { hi: "10,000+", en: "10,000+" } },
-    ],
-    stateLabel: { hi: "किस राज्य में?", en: "Which state?" },
+  // Daayein: order form
+  form: {
+    eyebrow: { hi: "ऑर्डर पर्ची", en: "Order slip" },
+    title: { hi: "कौन-से पौधे चाहिए?", en: "Which plants do you need?" },
+    sub: { hi: "जो पता हो वो भरिए — बाकी हम फ़ोन पर पूछ लेंगे।", en: "Fill what you know — we'll ask the rest on the phone." },
+    plantLabel: { hi: "पौधा", en: "Plant" },
+    plantPlaceholder: { hi: "पौधा चुनें", en: "Choose a plant" },
+    notSure: { hi: "पक्का नहीं — सलाह चाहिए", en: "Not sure — need advice" },
+    notSureSub: { hi: "ज़मीन बताइए, हम सही पौधा सुझाएँगे", en: "Tell us your land, we'll suggest one" },
+    harvest: { hi: "कटाई", en: "Harvest" },
+    perAcre: { hi: "प्रति एकड़", en: "Per acre" },
+    view: { hi: "पूरी जानकारी", en: "Full details" },
+    qtyLabel: { hi: "कितने पौधे?", en: "How many saplings?" },
+    qtyPlaceholder: { hi: "जैसे — 2000", en: "e.g. 2000" },
+    qtyQuick: ["100", "500", "1000", "5000"],
+    stateLabel: { hi: "राज्य", en: "State" },
     statePlaceholder: { hi: "राज्य चुनें", en: "Choose state" },
     placeLabel: { hi: "ज़िला / गाँव", en: "District / village" },
     placePlaceholder: { hi: "जैसे — मुरादाबाद", en: "e.g. Moradabad" },
@@ -75,36 +57,18 @@ export const CONTACT = {
     phoneLabel: { hi: "मोबाइल नंबर", en: "Mobile number" },
     phonePlaceholder: { hi: "10 अंकों का नंबर", en: "10-digit number" },
     noteLabel: { hi: "कुछ और? (ज़रूरी नहीं)", en: "Anything else? (optional)" },
-    notePlaceholder: { hi: "ज़मीन, पानी, कब चाहिए…", en: "Land, water, when you need it…" },
+    notePlaceholder: { hi: "और पौधे, ज़मीन, कब चाहिए…", en: "More plants, land, when you need it…" },
     send: { hi: "WhatsApp पर पर्ची भेजें", en: "Send slip on WhatsApp" },
-    or: { hi: "या सीधे कॉल करें", en: "or call directly" },
+    or: { hi: "या कॉल करें", en: "or call" },
     errors: {
-      plant: { hi: "कम से कम एक पौधा चुनें", en: "Pick at least one plant" },
-      qty: { hi: "संख्या चुनें", en: "Pick a quantity" },
+      plant: { hi: "पौधा चुनें (या “सलाह चाहिए”)", en: "Pick a plant (or “need advice”)" },
       name: { hi: "नाम लिखें", en: "Enter your name" },
       phone: { hi: "सही 10 अंकों का नंबर लिखें", en: "Enter a valid 10-digit number" },
     },
     privacy: {
-      hi: "आपकी जानकारी सिर्फ़ WhatsApp मैसेज में जाती है — वेबसाइट कुछ सेव नहीं करती।",
+      hi: "जानकारी सिर्फ़ WhatsApp मैसेज में जाती है — वेबसाइट कुछ सेव नहीं करती।",
       en: "Your details only go into the WhatsApp message — the website saves nothing.",
     },
-  },
-
-  // Baayein wali "पर्ची" (live preview)
-  slip: {
-    brand: { hi: "ऑर्डर पर्ची", en: "Order slip" },
-    from: { hi: "सैदपुर, बिजनौर", en: "Saidpur, Bijnor" },
-    to: { hi: "आपका खेत", en: "Your field" },
-    rows: {
-      plant: { hi: "पौधा", en: "Plant" },
-      qty: { hi: "संख्या", en: "Quantity" },
-      place: { hi: "जगह", en: "Place" },
-      name: { hi: "नाम", en: "Name" },
-      phone: { hi: "फ़ोन", en: "Phone" },
-    },
-    empty: { hi: "—", en: "—" },
-    stamp: { hi: "पूरे भारत में", en: "All India" },
-    foot: { hi: "थोक एवं खुदरा · Growth Bioplant", en: "Bulk & retail · Growth Bioplant" },
   },
 
   // WhatsApp message ke shabd
@@ -119,32 +83,42 @@ export const CONTACT = {
     end: { hi: "कृपया रेट और डिलीवरी बताइए।", en: "Please share the rate and delivery." },
   },
 
-  info: {
-    title: { hi: "हम तक पहुँचने के रास्ते", en: "Ways to reach us" },
-    phone: { hi: "फ़ोन", en: "Phone" },
-    phoneSub: { hi: "कॉल करें", en: "Tap to call" },
-    whatsapp: { hi: "WhatsApp", en: "WhatsApp" },
-    whatsappSub: { hi: "मैसेज भेजें", en: "Send a message" },
-    address: { hi: "पता", en: "Address" },
-    hours: { hi: "समय", en: "Hours" },
-    sale: { hi: "बिक्री", en: "We sell" },
-    saleText: { hi: "थोक एवं खुदरा — पूरे भारत में", en: "Bulk & retail — across India" },
+  owner: {
+    // placeholder: true → "नमूना" tag. Asli naam/photo/baat aate hi false karo.
+    placeholder: true,
+    photo: null, // e.g. "/images/owner.webp"
+    initials: "GB",
+    backdrop: "/images/home/sapling-hands.webp",
+    kicker: { hi: "मालिक से मिलिए", en: "Meet the owner" },
+    name: { hi: "मालिक का नाम", en: "Owner's name" },
+    role: { hi: "संस्थापक, Growth Bioplant", en: "Founder, Growth Bioplant" },
+    note: {
+      hi: "यहाँ मालिक की अपनी एक-दो लाइन आएँगी — नर्सरी और पौधों के बारे में।",
+      en: "The owner's own one or two lines about the nursery and its plants go here.",
+    },
+    since: { hi: "{y} से नर्सरी", en: "Nursery since {y}" },
+    call: { hi: "सीधे बात करें", en: "Talk directly" },
+    sample: { hi: "नमूना", en: "Sample" },
   },
 
-  route: {
-    eyebrow: { hi: "नर्सरी कहाँ है", en: "Where we are" },
-    title: { hi: "बिजनौर से सैदपुर तक", en: "Bijnor to Saidpur" },
+  delivery: {
+    image: "/images/footer/nursery-loading.webp",
+    imageAlt: {
+      hi: "नर्सरी में ट्रैक्टर-ट्रॉली में पौधे लादे जा रहे हैं",
+      en: "Saplings being loaded onto a tractor trolley at the nursery",
+    },
+    eyebrow: { hi: "डिलीवरी · पता", en: "Delivery · Address" },
+    title: { hi: "सैदपुर से — पूरे भारत तक", en: "From Saidpur — to all of India" },
     text: {
-      hi: "नर्सरी ज़िला बिजनौर की चांदपुर तहसील के गाँव सैदपुर में है। आने से पहले एक कॉल कर लें — हम रास्ता बता देंगे।",
-      en: "The nursery is in Saidpur village, Chandpur tehsil, Bijnor district. Give us a call before you come — we'll guide you.",
+      hi: "थोक एवं खुदरा, किसी भी राज्य में। नर्सरी आना हो तो पहले एक कॉल कर लें — हम रास्ता बता देंगे।",
+      en: "Bulk and retail, to any state. Coming to the nursery? Call first — we'll guide you.",
     },
     stops: [
       { hi: "ज़िला बिजनौर", en: "Bijnor district" },
       { hi: "तहसील चांदपुर", en: "Chandpur tehsil" },
       { hi: "गाँव सैदपुर", en: "Saidpur village" },
     ],
-    pin: { hi: "Growth Bioplant", en: "Growth Bioplant" },
-    note: { hi: "समझाने के लिए चित्र — पैमाने पर नहीं", en: "Illustration only — not to scale" },
+    hours: { hi: "समय", en: "Hours" },
     call: { hi: "रास्ता पूछें", en: "Ask the way" },
   },
 

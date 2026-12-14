@@ -1,0 +1,226 @@
+/* Owner band — terracotta se butter gradient, daayein nursery ki photo dhundhli */
+.wrap {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+  padding: clamp(56px, 9vh, 96px) 14px 0;
+}
+
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(110deg, #8e3a1f 0%, #c4552f 38%, #e8946a 70%, #f6c56b 100%);
+  color: var(--sand-50);
+}
+
+.backdrop {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -2;
+  width: 48%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 80% at 0% 50%, rgba(42, 26, 18, 0.35), transparent 70%),
+    radial-gradient(40% 60% at 100% 100%, rgba(42, 26, 18, 0.3), transparent 70%);
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.photoWrap {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: clamp(150px, 16vw, 210px);
+  aspect-ratio: 4 / 5;
+}
+
+.arch {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 26px 26px;
+  background: linear-gradient(180deg, #fff1c9 0%, #f6dfa0 60%, #f2c7ae 100%);
+  box-shadow: 0 24px 50px rgba(42, 26, 18, 0.3);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 26px 26px;
+}
+
+.monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(48px, 5vw, 64px);
+  font-style: italic;
+  letter-spacing: -0.04em;
+  color: var(--terracotta-700);
+}
+
+.since {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-bottom: -14px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--soil-900);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sand-50);
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff1c9;
+}
+
+.kicker:lang(hi) {
+  letter-spacing: 0.02em;
+  font-size: 14px;
+}
+
+.sample {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(251, 246, 238, 0.92);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--soil-700);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--sand-50);
+}
+
+.role {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(251, 246, 238, 0.8);
+}
+
+.note {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
+  line-height: 1.6;
+  color: rgba(251, 246, 238, 0.92);
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 50px;
+  margin-top: 10px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--sand-50);
+  box-shadow: 0 12px 26px rgba(42, 26, 18, 0.2);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--soil-900);
+  text-decoration: none;
+  transition: translate 0.2s var(--ease-apple), background 0.2s ease;
+}
+
+.call:hover {
+  translate: 0 -1px;
+  background: #fff;
+}
+
+.call:focus-visible {
+  outline: 2px solid var(--sand-50);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  color: var(--terracotta-500);
+}
+
+@media (max-width: 700px) {
+  .wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    border-radius: 26px;
+  }
+
+  .body {
+    justify-items: center;
+  }
+
+  .backdrop {
+    width: 100%;
+    height: 55%;
+    top: auto;
+    bottom: 0;
+    opacity: 0.35;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
+  }
+}

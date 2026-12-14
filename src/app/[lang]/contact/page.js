@@ -1,9 +1,8 @@
 import { pageMetadata } from "@/i18n/seo";
 import { CONTACT } from "@/content/contact";
-import ContactHero from "@/components/contact/ContactHero/ContactHero";
-import OrderDesk from "@/components/contact/OrderDesk/OrderDesk";
-import InfoCards from "@/components/contact/InfoCards/InfoCards";
-import RouteMap from "@/components/contact/RouteMap/RouteMap";
+import ContactSplit from "@/components/contact/ContactSplit/ContactSplit";
+import OwnerBand from "@/components/contact/OwnerBand/OwnerBand";
+import DeliveryBand from "@/components/contact/DeliveryBand/DeliveryBand";
 import ContactFaq from "@/components/contact/ContactFaq/ContactFaq";
 
 export async function generateMetadata({ params }) {
@@ -11,15 +10,14 @@ export async function generateMetadata({ params }) {
   return pageMetadata(lang, "/contact", CONTACT.meta);
 }
 
-// Contact — "ऑर्डर डेस्क": heading + मालिक → ऑर्डर पर्ची (WhatsApp) → रास्ते → नर्सरी कहाँ है → सवाल
+// Contact — photo + glass cards | order form (paudhon ka dropdown → WhatsApp) → मालिक → डिलीवरी/पता → सवाल
 export default async function Page({ params }) {
   const { lang } = await params;
   return (
     <main>
-      <ContactHero lang={lang} t={CONTACT.hero} owner={CONTACT.owner} crumbs={CONTACT.crumbs} />
-      <OrderDesk lang={lang} t={CONTACT.desk} slip={CONTACT.slip} wa={CONTACT.wa} states={CONTACT.states} />
-      <InfoCards lang={lang} t={CONTACT.info} />
-      <RouteMap lang={lang} t={CONTACT.route} />
+      <ContactSplit lang={lang} hero={CONTACT.hero} form={CONTACT.form} wa={CONTACT.wa} states={CONTACT.states} />
+      <OwnerBand lang={lang} t={CONTACT.owner} />
+      <DeliveryBand lang={lang} t={CONTACT.delivery} />
       <ContactFaq lang={lang} t={CONTACT.faq} />
     </main>
   );

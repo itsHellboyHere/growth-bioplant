@@ -1,7 +1,7 @@
 // Bhari hui parchi → WhatsApp message (saaf lines, har cheez apni jagah)
 export function buildMessage(w, v) {
   const lines = [w.hello];
-  if (v.plants.length) lines.push(`• ${w.plant}: ${v.plants.join(", ")}`);
+  if (v.plant) lines.push(`• ${w.plant}: ${v.plant}`);
   if (v.qty) lines.push(`• ${w.qty}: ${v.qty}`);
   const place = [v.place.trim(), v.state].filter(Boolean).join(", ");
   if (place) lines.push(`• ${w.place}: ${place}`);

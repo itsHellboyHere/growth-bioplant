@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import localFont from "next/font/local";
+import { Fraunces, Geist, Anek_Devanagari, Rozha_One, Yatra_One } from "next/font/google";
 import "../globals.css";
 import { LOCALES, hasLocale, tr } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
@@ -16,11 +16,40 @@ import { businessJsonLd, websiteJsonLd } from "@/lib/jsonld";
    English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
    Hindi:   Rozha One (headings) + Yatra One (accent line) + Anek Devanagari (text, buttons)
    <html lang> se globals.css sahi font chunta hai */
-const fraunces = localFont({ src: [{path:"../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",style:"normal",weight:"100 900"},{path:"../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",style:"italic",weight:"100 900"}], variable: "--font-fraunces" });
-const geist = localFont({ src: [{path:"../../../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.woff2",weight:"400"},{path:"../../../node_modules/geist/dist/fonts/geist-sans/Geist-Medium.woff2",weight:"500"},{path:"../../../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.woff2",weight:"600"},{path:"../../../node_modules/geist/dist/fonts/geist-sans/Geist-Bold.woff2",weight:"800"}], variable: "--font-geist" });
-const anek = localFont({ src: [{path:"../../../node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-wght-normal.woff2",weight:"100 800"}], variable: "--font-anek" });
-const rozha = localFont({ src: [{path:"../../../node_modules/@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2",weight:"400"}], variable: "--font-rozha" });
-const yatra = localFont({ src: [{path:"../../../node_modules/@fontsource/yatra-one/files/yatra-one-devanagari-400-normal.woff2",weight:"400"}], variable: "--font-yatra" });
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const anek = Anek_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-anek",
+  display: "swap",
+});
+
+const rozha = Rozha_One({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  variable: "--font-rozha",
+  display: "swap",
+});
+
+const yatra = Yatra_One({
+  subsets: ["devanagari", "latin"],
+  weight: "400",
+  variable: "--font-yatra",
+  display: "swap",
+});
+
 const fontVariables = [fraunces, geist, anek, rozha, yatra].map((f) => f.variable).join(" ");
 
 /* Dono languages build time pe hi ban jaati hain (fast + SEO) */

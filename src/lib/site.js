@@ -17,7 +17,7 @@ export const site = {
     phoneDisplay: "97561 93808", // navbar jaisi tight jagah ke liye
     phoneHref: "tel:+919756193808",
     whatsappHref: "https://wa.me/919756193808",
-    email: "info@growthbioplant.in", // TODO: asli email
+    email: "growthbioplant@gmail.com",
     address: {
       // Client ka diya hua pata (PIN code abhi nahi mila)
       hi: "ग्राम सैदपुर, तहसील चांदपुर, ज़िला बिजनौर, उत्तर प्रदेश",

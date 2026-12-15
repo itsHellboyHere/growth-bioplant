@@ -15,11 +15,12 @@ export async function generateMetadata({ params }) {
   const p = plantBySlug(slug);
   if (!p) return {};
   return pageMetadata(lang, `/plants/${slug}`, {
-    title: { hi: `${p.name.hi} — पौधा`, en: `${p.name.en} — sapling` },
+    title: { hi: `${p.name.hi} के पौधे — थोक व खुदरा, बिजनौर`, en: `${p.name.en} Saplings — Bulk & Retail from Bijnor` },
     description: {
       hi: `${p.short.hi}। ${p.harvest.hi} · ${p.perAcre.hi} प्रति एकड़। थोक एवं खुदरा — Growth Bioplant, बिजनौर।`,
       en: `${p.short.en}. ${p.harvest.en} · ${p.perAcre.en} per acre. Bulk & retail — Growth Bioplant, Bijnor.`,
     },
+    image: p.image,
   });
 }
 

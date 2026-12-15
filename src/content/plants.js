@@ -6,10 +6,10 @@
 
 export const PLANTS_PAGE = {
   meta: {
-    title: { hi: "हमारे पौधे", en: "Our Plants" },
+    title: { hi: "क्लोनल यूकेलिप्टस, फलदार व वन पौधे", en: "Clonal Eucalyptus, Fruit & Timber Saplings" },
     description: {
-      hi: "क्लोनल यूकेलिप्टस P23, 288, 405, 413, फलदार और वन पौधे — थोक एवं खुदरा, बिजनौर (उत्तर प्रदेश) से।",
-      en: "Clonal eucalyptus P23, 288, 405, 413, fruit and forestry saplings — bulk & retail from Bijnor, Uttar Pradesh.",
+      hi: "सभी पौधे एक जगह — क्लोनल यूकेलिप्टस P23, 288, 405, 413, ताइवान पिंक अमरूद, ऐप्पल बेर, सागौन, महोगनी, मीलिया डुबिया। कटाई का समय, प्रति एकड़ पौधे और थोक ऑर्डर।",
+      en: "All our saplings in one place — clonal eucalyptus P23, 288, 405, 413, Taiwan pink guava, apple ber, teak, mahogany, Melia dubia. Harvest time, plants per acre and bulk orders.",
     },
   },
   crumbs: { home: { hi: "होम", en: "Home" }, plants: { hi: "पौधे", en: "Plants" } },

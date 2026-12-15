@@ -1,12 +1,12 @@
 // Contact page — badi photo + glass cards + order form (asli paudhon ka dropdown) → WhatsApp
-// TODO (client se lena hai): owner ka naam, photo, unki apni baat; nursery ka asli samay (site.js → hours)
+// Owner: Sunil (photo media-src/owner se). TODO (client se): Sunil ji ki apni ek-do line; nursery ka asli samay (site.js → hours)
 
 export const CONTACT = {
   meta: {
-    title: { hi: "संपर्क करें", en: "Contact" },
+    title: { hi: "संपर्क व ऑर्डर — सैदपुर, बिजनौर", en: "Contact & Order Saplings — Saidpur, Bijnor" },
     description: {
-      hi: "पौधों का ऑर्डर और पूछताछ — Growth Bioplant, सैदपुर, चांदपुर, बिजनौर। थोक एवं खुदरा, पूरे भारत में डिलीवरी।",
-      en: "Plant orders and enquiries — Growth Bioplant, Saidpur, Chandpur, Bijnor. Bulk & retail, delivered across India.",
+      hi: "पौधों का ऑर्डर — ग्राम सैदपुर, चांदपुर, बिजनौर (UP)। कॉल/WhatsApp 97561 93808, ईमेल growthbioplant@gmail.com। पूरे भारत में डिलीवरी।",
+      en: "Order saplings from Village Saidpur, Chandpur, Bijnor (UP). Call/WhatsApp 97561 93808 or email growthbioplant@gmail.com. Delivery across India.",
     },
   },
 

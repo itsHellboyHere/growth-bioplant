@@ -2,9 +2,14 @@
 // Images: public/images/home/ — ChatGPT se generate (Creator Monk account). src null karo to placeholder dikhega.
 export const HOME = {
   meta: {
+    // Home ka title — brand + sabse zyada dhoondha jaane wala kaam + jagah (SEO)
     title: {
-      hi: "Growth Bioplant — स्वस्थ फल व वानिकी पौधों की भरोसेमंद नर्सरी",
-      en: "Growth Bioplant — Trusted Nursery for Healthy Fruit & Forestry Plants",
+      hi: "Growth Bioplant — क्लोनल यूकेलिप्टस नर्सरी, बिजनौर (UP)",
+      en: "Growth Bioplant — Clonal Eucalyptus Nursery, Bijnor (UP)",
+    },
+    description: {
+      hi: "क्लोनल यूकेलिप्टस P23, 288, 405, 413, ताइवान पिंक अमरूद व वन पौधे — 2016 से। थोक एवं खुदरा, पूरे भारत में डिलीवरी। कॉल 97561 93808।",
+      en: "Clonal eucalyptus P23, 288, 405, 413, Taiwan pink guava and timber saplings since 2016. Bulk & retail, delivered across India. Call 97561 93808.",
     },
   },
 

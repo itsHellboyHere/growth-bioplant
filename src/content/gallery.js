@@ -6,7 +6,7 @@ const G = "/images/gallery/";
 
 export const GALLERY = {
   meta: {
-    title: { hi: "गैलरी", en: "Gallery" },
+    title: { hi: "नर्सरी गैलरी — यूकेलिप्टस व फलदार पौधे", en: "Nursery Gallery — Eucalyptus & Fruit Saplings" },
     description: {
       hi: "Growth Bioplant नर्सरी की झलक — क्लोनल यूकेलिप्टस, फलदार पौधे और खेत तक का सफ़र।",
       en: "Inside Growth Bioplant — clonal eucalyptus, fruit plants and the road to your field.",

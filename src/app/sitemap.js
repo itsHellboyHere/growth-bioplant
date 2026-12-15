@@ -12,6 +12,7 @@ export default function sitemap() {
   return [
     page("/plants", 0.9),
     page("/how-we-grow", 0.8),
+    page("/gallery", 0.6),
     page("/contact", 0.8),
     ...PLANTS.map((p) => page(`/plants/${p.slug}`, 0.8)),
     {

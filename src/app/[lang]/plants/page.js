@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd/JsonLd";
+import { breadcrumbJsonLd, HOME_CRUMB } from "@/lib/jsonld";
+import { NAV_ITEMS } from "@/content/nav";
 import { tr, localize } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/seo";
 import { PLANTS_PAGE as P, PLANTS } from "@/content/plants";
@@ -9,7 +12,7 @@ import HelpCta from "@/components/plants/HelpCta/HelpCta";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return pageMetadata(lang, "/plants", P.meta);
+  return pageMetadata(lang, "/plants", { ...P.meta, image: "/images/plants/eucalyptus.webp" });
 }
 
 // Plants listing — banner → "आप क्या चाहते हैं?" + suchi → "कौन-सा यूकेलिप्टस?" → salah
@@ -42,6 +45,12 @@ export default async function Page({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd(lang, [
+          { name: tr(HOME_CRUMB, lang), path: "/" },
+          { name: tr(NAV_ITEMS.find((n) => n.href === "/plants").label, lang), path: "/plants" },
+        ])}
+      />
       <PlantsBanner lang={lang} t={P} />
       <PlantBrowser
         goalsTitle={t(P.goalsTitle)}

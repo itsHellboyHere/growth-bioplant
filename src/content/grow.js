@@ -3,10 +3,10 @@
 
 export const GROW = {
   meta: {
-    title: { hi: "हम पौधे कैसे उगाते हैं", en: "How We Grow" },
+    title: { hi: "क्लोनल पौधे कैसे तैयार होते हैं", en: "How Our Clonal Saplings Are Raised" },
     description: {
-      hi: "मदर प्लांट की कलम से जड़ें, बढ़वार और तैयार पौधे तक — Growth Bioplant में हर पौधा कैसे तैयार होता है।",
-      en: "From a mother-plant cutting to roots, growth and a ready sapling — how every plant is raised at Growth Bioplant.",
+      hi: "मदर प्लांट की कलम से जड़ें, बढ़वार और रोपाई को तैयार पौधे तक — Growth Bioplant (बिजनौर) में हर क्लोनल पौधा कैसे तैयार होता है।",
+      en: "From a mother-plant cutting to roots, growth and a ready-to-plant sapling — how every clonal sapling is raised at Growth Bioplant, Bijnor.",
     },
   },
 

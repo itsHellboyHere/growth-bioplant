@@ -85,16 +85,16 @@ export const CONTACT = {
 
   owner: {
     // placeholder: true → "नमूना" tag. Asli naam/photo/baat aate hi false karo.
-    placeholder: true,
-    photo: null, // e.g. "/images/owner.webp"
-    initials: "GB",
+    placeholder: false,
+    photo: "/images/owner.webp", // media-src/owner/sunil-portrait-v1.png se (Muse se saaf ki gayi, chehra wahi)
+    initials: "S",
     backdrop: "/images/home/sapling-hands.webp",
     kicker: { hi: "मालिक से मिलिए", en: "Meet the owner" },
-    name: { hi: "मालिक का नाम", en: "Owner's name" },
+    name: { hi: "सुनील", en: "Sunil" },
     role: { hi: "संस्थापक, Growth Bioplant", en: "Founder, Growth Bioplant" },
     note: {
-      hi: "यहाँ मालिक की अपनी एक-दो लाइन आएँगी — नर्सरी और पौधों के बारे में।",
-      en: "The owner's own one or two lines about the nursery and its plants go here.",
+      hi: "नर्सरी का हर पौधा सुनील जी की देखरेख में तैयार होता है। बड़ा ऑर्डर हो या दस पौधे — सीधे उन्हीं से बात कीजिए।",
+      en: "Every plant at the nursery is raised under Sunil's own care. Ten saplings or a full truck — talk to him directly.",
     },
     since: { hi: "{y} से नर्सरी", en: "Nursery since {y}" },
     call: { hi: "सीधे बात करें", en: "Talk directly" },

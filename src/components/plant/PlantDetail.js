@@ -10,6 +10,8 @@ import PlantSteps from "./PlantSections/PlantSteps";
 import PlantSpecs from "./PlantSections/PlantSpecs";
 import PlantFaq from "./PlantSections/PlantFaq";
 import RelatedPlants from "./PlantSections/RelatedPlants";
+import JsonLd from "@/components/JsonLd/JsonLd";
+import { breadcrumbJsonLd, HOME_CRUMB } from "@/lib/jsonld";
 
 // Paudhe ka poora page — URL (params) yahin padha jaata hai, <Suspense> ke andar
 // (taaki har paudhe ka page click karte hi turant khule — Next.js instant navigation)
@@ -59,6 +61,25 @@ export default async function PlantDetail({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd(lang, [
+          { name: t(HOME_CRUMB), path: "/" },
+          { name: t(P.crumbs.plants), path: "/plants" },
+          { name: plant.name, path: `/plants/${slug}` },
+        ])}
+      />
+      {/* Page par dikhne wale sawal-jawab hi — FAQPage markup */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       <PlantTop
         lang={lang}
         plant={plant}

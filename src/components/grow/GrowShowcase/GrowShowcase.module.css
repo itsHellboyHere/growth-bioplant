@@ -1,0 +1,533 @@
+/* =========================================================
+   Klimt Wine jaisa showcase — chipki screen, beech mein 3D gamla
+   Parat: background (--bg) → bada text (z1) → 3D canvas (z2) → pill (z3)
+   ========================================================= */
+.track {
+  position: relative;
+  height: 900svh;
+  /* Aakhri khaali hissa: agla section (salah box) is par chadh kar aata hai */
+  margin-bottom: -70svh;
+}
+
+/* Showcase ke baad wala sab kuch — stage ke upar */
+.after {
+  position: relative;
+  z-index: 2;
+  padding-top: 10svh;
+}
+
+.stage {
+  --bg: #2b1d15;
+  --ink: var(--soil-900);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.stage[data-dark="true"] {
+  --ink: var(--sand-50);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.stage[data-ready="true"] .canvas {
+  opacity: calc(1 - var(--out, 0));
+}
+
+.fallback {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  height: 62svh;
+  width: auto;
+  translate: -50% -50%;
+}
+
+.stage[data-fallback="true"] .fallback {
+  display: block;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Saare text layer ek ke upar ek, JS opacity/transform chalata hai */
+.hero,
+.reveal,
+.chapter {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 96px clamp(18px, 4.5vw, 64px) clamp(84px, 11vh, 110px);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Pill ke andar text optically beech mein (Hindi thoda neeche) */
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto;
+  align-items: end;
+  column-gap: 24px;
+}
+
+.heroTitle {
+  grid-column: 1 / -1;
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(3.6rem, 1rem + 10vw, 10.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--sand-50);
+}
+
+.heroTitle:lang(hi) {
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  font-size: clamp(3.2rem, 0.8rem + 9vw, 9rem);
+}
+
+.heroAccent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  background: linear-gradient(100deg, #f6c56b 0%, #e8946a 45%, #b6e07f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.22em 0.08em 0.14em;
+  margin: -0.22em -0.08em -0.14em;
+}
+
+.heroText {
+  max-width: 34ch;
+  margin-top: 18px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(251, 246, 238, 0.72);
+}
+
+.heroHint {
+  grid-column: 2;
+  grid-row: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(251, 246, 238, 0.7);
+}
+
+.hintLine {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  overflow: hidden;
+  background: rgba(251, 246, 238, 0.25);
+}
+
+.hintLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sand-50);
+  animation: drip 1.8s var(--ease-apple) infinite;
+}
+
+@keyframes drip {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 100%;
+  }
+}
+
+/* ---------- Kahani: bada paragraph, gamla aage ---------- */
+/* Desktop: text baayein, gamla daayein khisak jaata hai (POSES mein x) */
+.reveal {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 22px;
+  text-align: left;
+}
+
+.revealEyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-500);
+}
+
+.revealEyebrow:lang(hi) {
+  letter-spacing: 0.02em;
+}
+
+.revealText {
+  max-width: 19ch;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 1rem + 3vw, 3.9rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--soil-900);
+  text-wrap: balance;
+}
+
+.revealText:lang(hi) {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.revealText span {
+  opacity: 0.16;
+}
+
+/* ---------- Chapter ---------- */
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(220px, 30vw, 460px);
+}
+
+.chapterHead {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(3.4rem, 1rem + 9vw, 9.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--soil-900);
+  white-space: nowrap;
+}
+
+.chapterHead:lang(hi) {
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.chapterNum {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+}
+
+.chapterLead {
+  align-self: center;
+  max-width: 15ch;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 0.9rem + 1.5vw, 2.3rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--soil-900);
+}
+
+.chapterLead:lang(hi) {
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+.chapterInfo {
+  align-self: center;
+  justify-self: end;
+  display: grid;
+  gap: 14px;
+  max-width: 330px;
+}
+
+.infoTitle {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+}
+
+.infoText {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--soil-700);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 26, 18, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--soil-900);
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sprout-500);
+}
+
+/* ---------- Neeche beech: chapter pill ---------- */
+.pill {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3.5vh, 32px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px 0 7px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(42, 26, 18, 0.18);
+  opacity: calc(1 - var(--out, 0));
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soil-900);
+}
+
+.pillIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sprout-100);
+  color: var(--sprout-700);
+}
+
+.pillLabels {
+  display: grid;
+}
+
+.pillLabel {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 0.35s ease, translate 0.45s var(--ease-apple);
+}
+
+.pillLabel[data-active="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Loader (poori screen, Klimt jaisa) ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #2b1d15;
+  color: var(--sand-50);
+  font-family: var(--font-body);
+  transition: opacity 0.7s ease, visibility 0.7s;
+  /* Bina JS ke bhi 6 second mein chhup jaaye */
+  animation: autohide 0.6s 6s forwards;
+}
+
+.loader[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes autohide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.loaderPot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  clip-path: polygon(4% 0, 96% 0, 80% 100%, 20% 100%);
+  background: rgba(251, 246, 238, 0.14);
+}
+
+.loaderSoil {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--l, 0%);
+  background: var(--terracotta-500);
+  transition: height 0.35s ease;
+}
+
+.loaderPct {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(251, 246, 238, 0.7);
+}
+
+.loaderText {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 44px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: rgba(251, 246, 238, 0.75);
+}
+
+/* ---------- Credit (CC BY) ---------- */
+.credit {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 14px clamp(16px, 5vw, 56px) 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soil-500);
+}
+
+.credit a {
+  color: var(--soil-700);
+}
+
+/* ---------- Mobile / portrait ---------- */
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .track {
+    height: 820svh;
+  }
+
+  .hero,
+  .reveal,
+  .chapter {
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 18px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .heroTitle {
+    font-size: clamp(3rem, 15vw, 5.4rem);
+  }
+
+  .heroTitle:lang(hi) {
+    font-size: clamp(2.8rem, 14vw, 4.8rem);
+  }
+
+  .heroHint {
+    display: none;
+  }
+
+  /* Mobile: gamla upar beech mein, kahani neeche */
+  .reveal {
+    align-content: end;
+  }
+
+  .revealText {
+    max-width: 18ch;
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .chapterHead {
+    font-size: clamp(2.8rem, 15vw, 5rem);
+  }
+
+  .chapterLead {
+    display: none;
+  }
+
+  .chapterInfo {
+    grid-row: 3;
+    justify-self: stretch;
+    max-width: none;
+    gap: 10px;
+  }
+
+  .infoText {
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .chip {
+    height: 30px;
+    font-size: 12.5px;
+  }
+
+  .pill {
+    height: 42px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hintLine::after {
+    animation: none;
+  }
+
+  .pillLabel,
+  .canvas {
+    transition: none;
+  }
+}

@@ -8,6 +8,9 @@ import { site } from "@/lib/site";
 import Backdrop from "@/components/Backdrop/Backdrop";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import JsonLd from "@/components/JsonLd/JsonLd";
+import Engage from "@/components/Engage/Engage";
+import { businessJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 /* ---------- Fonts ----------
    English: Fraunces (organic serif headings, italic accent) + Geist (text, buttons)
@@ -58,7 +61,8 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const base = pageMetadata(lang, "/", {
     title: HOME.meta.title,
-    description: site.description,
+    description: HOME.meta.description,
+    image: "/opengraph-image.png", // app/opengraph-image.png — [lang] layout tak khud nahi pahunchti
   });
   return {
     metadataBase: new URL(site.url),
@@ -68,6 +72,11 @@ export async function generateMetadata({ params }) {
       default: tr(HOME.meta.title, lang),
       template: `%s · ${site.name}`,
     },
+    // Google Search Console: "HTML tag" wala code Vercel env NEXT_PUBLIC_GSC_VERIFICATION mein daalo
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+      ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+      : {}),
+    formatDetection: { telephone: false },
   };
 }
 
@@ -84,10 +93,13 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} className={fontVariables}>
       <body>
+        <JsonLd data={businessJsonLd(lang)} />
+        <JsonLd data={websiteJsonLd(lang)} />
         <Backdrop />
         <Navbar lang={lang} />
         {children}
         <Footer lang={lang} />
+        <Engage lang={lang} />
       </body>
     </html>
   );

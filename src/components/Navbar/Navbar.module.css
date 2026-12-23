@@ -8,7 +8,7 @@
   padding: max(10px, env(safe-area-inset-top)) 12px 0;
   pointer-events: none; /* sirf bar clickable — side ka khaali hissa nahi */
   transition: transform 0.55s var(--ease-apple);
-  animation: navIn 0.9s var(--ease-apple) 0.15s both;
+  animation: navIn 0.9s var(--ease-apple) 0.15s backwards; /* "both" nahi: khatam hone ke baad filter:blur(0) chipka rehta — Safari mein bar ka blur band ho jaata */
 }
 
 .header[data-hidden] {

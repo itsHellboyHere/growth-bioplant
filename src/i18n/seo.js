@@ -10,8 +10,9 @@ export function alternatesFor(lang, path = "/") {
   return { canonical: localize(lang, path), languages };
 }
 
-// pageMetadata("en", "/", { title: {hi, en}, description: {hi, en} })
-export function pageMetadata(lang, path, { title, description } = {}) {
+// pageMetadata("en", "/", { title: {hi, en}, description: {hi, en}, image: "/images/..." })
+// image: WhatsApp/Facebook par link share hone par dikhne wali photo (na do to site ki default OG image)
+export function pageMetadata(lang, path, { title, description, image } = {}) {
   const t = title ? tr(title, lang) : undefined;
   const d = description ? tr(description, lang) : undefined;
   return {
@@ -25,11 +26,13 @@ export function pageMetadata(lang, path, { title, description } = {}) {
       url: localize(lang, path),
       ...(t ? { title: t } : {}),
       ...(d ? { description: d } : {}),
+      ...(image ? { images: [{ url: image, alt: t || site.name }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       ...(t ? { title: t } : {}),
       ...(d ? { description: d } : {}),
+      ...(image ? { images: [image] } : {}),
     },
   };
 }

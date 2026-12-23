@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Blender render ke bade PNG frames — dobara banane ke liye media-src/grow-3d/grow.py chalao
+media-src/grow-3d/frames/
+media-src/grow-3d/test/
+media-src/grow-3d/preview/
+# Monstera .blend (12 MB) — media-src/monstera/retheme.py se dobara banta hai
+media-src/monstera/*.blend
+
+# Muse se bani gallery ki badi PNG (site WebP use karti hai) — sirf Mac par
+media-src/gallery/*.png
+media-src/owner/sunil-portrait-v2.png

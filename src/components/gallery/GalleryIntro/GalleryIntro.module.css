@@ -1,0 +1,127 @@
+.intro {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(120px, 18vh, 170px) 20px clamp(36px, 6vh, 56px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.label:lang(hi) {
+  translate: 0 0.09em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soil-700);
+}
+
+.eyebrow:lang(hi) {
+  letter-spacing: 0.02em;
+  font-size: 14px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sprout-500);
+  box-shadow: 0 0 0 4px var(--sprout-100);
+}
+
+.title {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.4rem);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--soil-900);
+}
+
+/* gradient text — Hindi matra na kate, isliye padding + ulta margin */
+.accent {
+  font-family: var(--font-accent);
+  font-style: var(--accent-style);
+  padding: 0.12em 0.08em 0.18em;
+  margin: -0.12em -0.08em -0.18em;
+  background: var(--grad-soil-sprout);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text {
+  max-width: 600px;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--soil-700);
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 6px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(42, 26, 18, 0.06);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soil-900);
+  text-decoration: none;
+  transition:
+    translate 0.2s var(--ease-apple),
+    box-shadow 0.2s ease;
+}
+
+.chip:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 26px rgba(42, 26, 18, 0.1);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--terracotta-500);
+  outline-offset: 3px;
+}
+
+.no {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #dcbd8c, #b38a55);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--soil-900);
+}

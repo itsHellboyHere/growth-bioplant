@@ -23,7 +23,7 @@ export default function HeroPanel({ lang, t }) {
           <span className={styles.label}>{L(t.eyebrow)}</span>
         </p>
         <h1 className={styles.panelTitle}>
-          <span className={styles.panelLead}>{L(t.lead)}</span>
+          <span className={styles.panelLead}>{L(t.lead)}</span>{" "}
           <span className={styles.panelAccent}>{L(t.accent)}</span>
         </h1>
         <p className={styles.panelText}>{L(t.text)}</p>

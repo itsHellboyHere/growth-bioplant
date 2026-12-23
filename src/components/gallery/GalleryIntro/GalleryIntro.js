@@ -11,7 +11,7 @@ export default function GalleryIntro({ lang, t, files }) {
         <span className={styles.label}>{L(t.eyebrow)}</span>
       </p>
       <h1 className={styles.title}>
-        <span className={styles.lead}>{L(t.lead)}</span>
+        <span className={styles.lead}>{L(t.lead)}</span>{" "}
         <span className={styles.accent}>{L(t.accent)}</span>
       </h1>
       <p className={styles.text}>{L(t.text)}</p>

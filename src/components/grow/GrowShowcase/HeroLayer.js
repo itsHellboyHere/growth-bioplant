@@ -5,7 +5,7 @@ export default function HeroLayer({ range, lead, accent, text, hint }) {
   return (
     <div className={styles.hero} data-in={range.join(",")}>
       <h1 className={styles.heroTitle}>
-        <span className={styles.heroLine}>{lead}</span>
+        <span className={styles.heroLine}>{lead}</span>{" "}
         <span className={`${styles.heroLine} ${styles.heroAccent}`}>{accent}</span>
       </h1>
       <p className={styles.heroText}>{text}</p>
